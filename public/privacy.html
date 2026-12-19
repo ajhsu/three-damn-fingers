@@ -17,7 +17,7 @@
 
   <main class="doc">
     <h1>Privacy policy</h1>
-    <p class="date">Last changed: November 27, 2026</p>
+    <p class="date">Last changed: December 19, 2026</p>
 
     <p><strong>Three Damn Fingers does not collect, send, or share any personal
       information.</strong> The app has no network features. All its data stays on your PC.</p>
@@ -65,14 +65,19 @@
       developer reports, such as the number of installs and data about app crashes.</p>
 
     <h2>This website</h2>
-    <p>This website has no cookies and no ads. It uses Cloudflare Web Analytics: a small script
-      from Cloudflare counts the visits and measures how fast the pages load. It sets no cookies,
-      and Cloudflare says that it collects no personal data. Cloudflare hosts the site, and
-      handles each request to deliver the pages and to protect the site from attacks. For up to
-      seven days, Cloudflare keeps a log of the requests, with the page, the time, the browser,
-      and the IP address, so that the developer can find faults. The
+    <p>This website has no cookies, no ads, and no third-party analytics trackers. It uses
+      Cloudflare Web Analytics to count visits and measure how fast the pages load, and a small
+      first-party script (<code>/track.js</code>) to send anonymous counts of page
+      interactions—button and link clicks, scroll depth, which sections are viewed, and active
+      time on the page—to our own Cloudflare Worker. Those counts use a random per-page-load ID
+      kept only in memory (never saved across visits), store no IP address, and record only coarse
+      details such as country, OS, browser family, viewport size, and referring domain. Store
+      links carry a campaign tag so the Microsoft Store reports which button led to an install.
+      Cloudflare hosts the site and handles each request to deliver the pages and protect against
+      attacks; for up to seven days, Cloudflare keeps a log of requests with the page, time,
+      browser, and IP address so the developer can find faults. The
       <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a> covers
-      that data.</p>
+      that hosting data.</p>
 
     <h2>Your control</h2>
     <ul>
@@ -92,12 +97,13 @@
 
     <h2>Contact</h2>
     <p>Ask questions about this policy on
-      <a href="https://github.com/ajhsu/three-damn-fingers/issues">GitHub Issues</a>.</p>
+      <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="body">GitHub Issues</a>.</p>
   </main>
 
   <footer class="wrap site-footer">
-    <p><a href="./">Home</a> &middot; <a href="https://github.com/ajhsu/three-damn-fingers/issues">Support</a></p>
+    <p><a href="./">Home</a> &middot; <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="footer">Support</a></p>
     <p>Windows is a trademark of the Microsoft group of companies.</p>
   </footer>
+  <script src="/track.js" defer data-site="threedamnfingers"></script>
 </body>
 </html>

@@ -35,7 +35,7 @@
         <div>
           <h1>Drag with three goddamn fingers.</h1>
           <p class="lead">Windows still has no three-finger drag on a touchpad. This goddamn app adds it.</p>
-          <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full"><img src="badge.svg" alt="Get it from Microsoft" width="161" height="44"></a>
+          <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-hero" data-track-target="ms-store" data-track-placement="hero"><img src="badge.svg" alt="Get it from Microsoft" width="161" height="44"></a>
           <p class="fine">Free. For Windows 10 and 11 with a Precision Touchpad.</p>
         </div>
         <figure class="hero-art">
@@ -67,7 +67,7 @@
   </header>
 
   <main>
-    <section>
+    <section id="features" data-track-section="features">
       <div class="wrap">
         <h2>What it does</h2>
         <div class="cards">
@@ -175,7 +175,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="works" data-track-section="works">
       <div class="wrap works">
         <div>
           <h2>It tells you if the goddamn thing works.</h2>
@@ -202,7 +202,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="start" data-track-section="start">
       <div class="wrap">
         <h2>Before you start</h2>
         <ol class="steps">
@@ -217,26 +217,27 @@
       </div>
     </section>
 
-    <section>
+    <section id="privacy" data-track-section="privacy">
       <div class="wrap privacy-band">
         <h2>No data. No ads. No goddamn tracking.</h2>
-        <p>The app never connects to the internet. This website has no cookies, and it counts visits with Cloudflare Web Analytics, which collects no personal data. <a href="/privacy">Read the privacy policy</a>.</p>
+        <p>The app never connects to the internet. This website sets no cookies and uses no third-party trackers; it counts visits and button clicks with Cloudflare, without storing personal data. <a href="/privacy" data-track-target="privacy" data-track-placement="privacy-band">Read the privacy policy</a>.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="get">
+    <div class="get" data-track-section="download">
       <div class="wrap">
         <h2>Get the goddamn app.</h2>
-        <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full"><img src="badge.svg" alt="Get it from Microsoft" width="161" height="44"></a>
+        <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-footer" data-track-target="ms-store" data-track-placement="footer-cta"><img src="badge.svg" alt="Get it from Microsoft" width="161" height="44"></a>
         <p class="fine">Free. It needs no account and no internet connection.</p>
       </div>
     </div>
     <div class="wrap site-footer">
-      <p><a href="/privacy">Privacy policy</a> &middot; <a href="https://github.com/ajhsu/three-damn-fingers/issues">Support</a></p>
+      <p><a href="/privacy" data-track-target="privacy" data-track-placement="footer">Privacy policy</a> &middot; <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="footer">Support</a></p>
       <p>Windows is a trademark of the Microsoft group of companies.</p>
     </div>
   </footer>
+  <script src="/track.js" defer data-site="threedamnfingers"></script>
 </body>
 </html>

@@ -10,9 +10,15 @@ policy. Cloudflare hosts it as static files on Workers, the current form of Clou
   - `404.html`: the page for a missing address.
   - `style.css`, `icon.svg`, `badge.svg` (the official Microsoft Store badge), and `og.png` (the
     picture for link previews).
-  - `_headers`: the security headers. The only script is the Cloudflare Web Analytics beacon, which Cloudflare adds to each page.
+  - `track.js`: cookieless first-party script that posts anonymous page, click, scroll, and section
+    counts to `/e`.
+  - `_headers`: the security headers, allowing only `/track.js` and Cloudflare's Web Analytics
+    beacon.
+- `src/worker.js`: handles `POST /e` and writes anonymous event counts to Cloudflare Workers
+  Analytics Engine (`site_events`). Static files continue to be served directly by Cloudflare
+  Static Assets.
 - `wrangler.jsonc`: the Worker `threedamnfingers`. It serves `public` on threedamnfingers.com,
-  with no workers.dev address and no request logs.
+  with no workers.dev address.
 - `www`: the Worker `threedamnfingers-www`. It redirects www.threedamnfingers.com to
   threedamnfingers.com, because static files cannot redirect by host name.
 - `index.html` and `privacy.html` at the top: redirects for the old GitHub Pages addresses,
