@@ -8,8 +8,10 @@ policy. Cloudflare hosts it as static files on Workers, the current form of Clou
     when Windows asks for less motion.
   - `privacy.html`: the privacy policy, at https://threedamnfingers.com/privacy.
   - `404.html`: the page for a missing address.
-  - `style.css`, `icon.svg`, `badge.svg` (the official Microsoft Store badge), and `og.png` (the
-    picture for link previews).
+  - `style.css`: the styles of all pages.
+  - `icon.svg`: the app icon. `badge.svg`: the official Microsoft Store badge, unchanged.
+  - `og.png`: the picture for link previews, a screenshot of 1200 x 630 pixels of the first Store
+    banner of the Glacier design, with a larger headline.
   - `track.js`: cookieless first-party script that posts anonymous page, click, scroll, and section
     counts to `/e`.
   - `_headers`: the security headers, allowing only `/track.js` and Cloudflare's Web Analytics

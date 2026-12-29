@@ -1,9 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The app icon: a blue tile with three fingertips, as crates/trio/build.rs draws it. -->
-  <rect x="4" y="4" width="56" height="56" rx="11.2" fill="#0067c0"/>
-  <g fill="#fff">
-    <circle cx="17.72" cy="37.71" r="7.14"/>
-    <circle cx="32" cy="26.29" r="7.14"/>
-    <circle cx="46.28" cy="37.71" r="7.14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- The app icon: three glossy fingertips on a white tile. The gradients of a fingertip lie on
+       top of each other: first its two base colors, and last the light at its top. -->
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9ebf0"/></linearGradient>
+    <filter id="shadow" x="-.1" y="-.1" width="1.2" height="1.25"><feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#14143c" flood-opacity=".3"/></filter>
+
+    <linearGradient id="cobalt" x2="1" y2="1"><stop stop-color="#81aaf5"/><stop offset="1" stop-color="#92d0f5"/></linearGradient>
+    <radialGradient id="cobalt-1" cx=".1" cy=".05" r=".65"><stop stop-color="#6a9cf9"/><stop offset="1" stop-color="#6a9cf9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cobalt-2" cx="0" cy="1" r=".7"><stop stop-color="#2eb9fc" stop-opacity=".95"/><stop offset="1" stop-color="#2eb9fc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cobalt-3" cx="1" cy=".75" r=".62"><stop stop-color="#93e6f2"/><stop offset="1" stop-color="#93e6f2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cobalt-4" cx=".55" cy=".55" r=".45"><stop stop-color="#c3cfe4" stop-opacity=".85"/><stop offset="1" stop-color="#c3cfe4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cobalt-5" cx=".65" cy="0" r=".45"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#2eb9fc"/><stop offset="1" stop-color="#1ed1e7"/></linearGradient>
+    <radialGradient id="sky-1" cx="0" cy="0" r=".6"><stop stop-color="#65c4fa" stop-opacity=".95"/><stop offset="1" stop-color="#65c4fa" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sky-2" cx="1" cy="1" r=".6"><stop stop-color="#1ed1e7" stop-opacity=".95"/><stop offset="1" stop-color="#1ed1e7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sky-3" cx="0" cy="1" r=".55"><stop stop-color="#0bb7e0" stop-opacity=".9"/><stop offset="1" stop-color="#0bb7e0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sky-4" cx=".6" cy="0" r=".4"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+
+    <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#1bdfbd"/><stop offset="1" stop-color="#56ddef"/></linearGradient>
+    <radialGradient id="mint-1" cx="0" cy="1" r=".65"><stop stop-color="#a1efda" stop-opacity=".95"/><stop offset="1" stop-color="#a1efda" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mint-2" cx="1" cy="0" r=".6"><stop stop-color="#1ed1e7" stop-opacity=".95"/><stop offset="1" stop-color="#1ed1e7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mint-3" cx=".15" cy="0" r=".5"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mint-4" cx=".7" cy="1" r=".55"><stop stop-color="#17cfaf" stop-opacity=".8"/><stop offset="1" stop-color="#17cfaf" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <path fill="url(#tile)" stroke="#000" stroke-opacity=".1" stroke-width=".5" filter="url(#shadow)" d="M96 50C96 72.04 96.54 83.55 90.05 90.05S72.04 96 50 96 16.45 96.54 9.95 90.05 4 72.04 4 50 3.46 16.45 9.95 9.95 27.96 4 50 4 83.55 3.46 90.05 9.95 96 27.96 96 50Z"/>
+  <g transform="translate(24.3 60.28)">
+    <circle cy=".7" r="12.6" fill="#4a3c8c" opacity=".16"/>
+    <circle r="12.6" fill="url(#cobalt)"/>
+    <circle r="12.6" fill="url(#cobalt-1)"/>
+    <circle r="12.6" fill="url(#cobalt-2)"/>
+    <circle r="12.6" fill="url(#cobalt-3)"/>
+    <circle r="12.6" fill="url(#cobalt-4)"/>
+    <circle r="12.6" fill="url(#cobalt-5)" stroke="#0b1030" stroke-opacity=".12" stroke-width=".25"/>
+  </g>
+  <g transform="translate(50 39.72)">
+    <circle cy=".7" r="12.6" fill="#4a3c8c" opacity=".16"/>
+    <circle r="12.6" fill="url(#sky)"/>
+    <circle r="12.6" fill="url(#sky-1)"/>
+    <circle r="12.6" fill="url(#sky-2)"/>
+    <circle r="12.6" fill="url(#sky-3)"/>
+    <circle r="12.6" fill="url(#sky-4)" stroke="#0b1030" stroke-opacity=".12" stroke-width=".25"/>
+  </g>
+  <g transform="translate(75.7 60.28)">
+    <circle cy=".7" r="12.6" fill="#4a3c8c" opacity=".16"/>
+    <circle r="12.6" fill="url(#mint)"/>
+    <circle r="12.6" fill="url(#mint-1)"/>
+    <circle r="12.6" fill="url(#mint-2)"/>
+    <circle r="12.6" fill="url(#mint-3)"/>
+    <circle r="12.6" fill="url(#mint-4)" stroke="#0b1030" stroke-opacity=".12" stroke-width=".25"/>
   </g>
 </svg>
