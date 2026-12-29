@@ -6,7 +6,8 @@ policy. Cloudflare hosts it as static files on Workers, the current form of Clou
 - `public`: the site. Cloudflare serves this folder.
   - `index.html`: the one page. Its pictures are HTML and SVG: a file window that three fingertips
     drag, drawings of the three gestures, two windows of the app, and the touchpad settings of
-    Windows. CSS repeats the drag, and shows only its end when Windows asks for less motion.
+    Windows. CSS runs the drag four times and stops at its end. When Windows asks for less motion,
+    only the end shows.
   - `privacy.html`: the privacy policy, at https://threedamnfingers.com/privacy.
   - `404.html`: the page for a missing address.
   - `style.css`: the styles of all pages, for the light and the dark theme of the system.

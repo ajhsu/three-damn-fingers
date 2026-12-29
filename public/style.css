@@ -1334,8 +1334,9 @@ code {
 }
 
 /* ---------------------------------------------------------------------------------------------- */
-/* The drag repeats, unless the system asks for less motion. Then the pictures show its end. All parts
-   start at --from, and each trail grows behind its fingertip. */
+/* The drag runs four times, and then stands still at its end: each cycle rests there from 46% to
+   86%, so it stops after 3.6 cycles. When the system asks for less motion, only this end shows. All
+   parts start at --from, and each trail grows behind its fingertip. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -1343,12 +1344,11 @@ code {
 
   .drag {
     --from: translate(-18.125em, 2.125em);
-    animation: drag 5.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    animation: drag 5.5s cubic-bezier(0.45, 0, 0.2, 1) 3.6;
   }
 
-  .scene .trail path,
-  .app-setup .trail path {
-    animation: trail 5.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  .trail path {
+    animation: trail 5.5s cubic-bezier(0.45, 0, 0.2, 1) 3.6;
   }
 
   .scene .fingertips {
@@ -1365,6 +1365,14 @@ code {
 
   .app .trail {
     --from: translate(-6px, 1.2px);
+  }
+
+  .app-daily .fingertips {
+    --from: translate(-5em, 1.1em);
+  }
+
+  .app-daily .trail {
+    --from: translate(-5px, 1.1px);
   }
 }
 
@@ -1720,6 +1728,14 @@ code {
 
   .app .trail {
     --from: translate(-5px, 0.8px);
+  }
+
+  .app-daily .fingertips {
+    --from: translate(-3.5em, 0.8em);
+  }
+
+  .app-daily .trail {
+    --from: translate(-4.4px, 0.8px);
   }
 
   .app-daily .touchpad {
