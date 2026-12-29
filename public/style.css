@@ -1583,7 +1583,8 @@ code {
   }
 
   /* A link in a text is easy to tap, and the lines keep their distance. */
-  .policy p a {
+  .policy p a,
+  .steps a {
     padding-block: 0.7rem;
   }
 
