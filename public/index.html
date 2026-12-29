@@ -4,20 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Three Damn Fingers: three-finger drag for Windows</title>
-  <meta name="description" content="Windows still has no goddamn three-finger drag. This goddamn app adds it. Drag and middle-click with three fingers on a Windows Precision Touchpad.">
+  <meta name="description" content="Put three fingers on your touchpad, move them, and lift. Windows, files, and text move with you. A free app for Windows 10 and 11 with a Precision Touchpad.">
   <link rel="canonical" href="https://threedamnfingers.com/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <meta name="theme-color" content="#0067c0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#92ddf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#174b66" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://threedamnfingers.com/">
   <meta property="og:site_name" content="Three Damn Fingers">
   <meta property="og:title" content="Three Damn Fingers: three-finger drag for Windows">
-  <meta property="og:description" content="Windows still has no goddamn three-finger drag. This goddamn app adds it.">
+  <meta property="og:description" content="Put three fingers on your touchpad, move them, and lift. Windows, files, and text move with you. There is no button to hold.">
   <meta property="og:image" content="https://threedamnfingers.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stop holding the goddamn button. Drag with three fingers. Lift to drop.">
+  <meta property="og:image:alt" content="Drag with three fingers. Three fingertips slide over a touchpad, and a window moves with them.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Three Damn Fingers",
@@ -28,216 +30,318 @@
   </script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="brand"><img src="icon.svg" alt="" width="44" height="44"> Three Damn Fingers</p>
-      <div class="hero-grid">
-        <div>
-          <h1>Drag with three goddamn fingers.</h1>
-          <p class="lead">Windows still has no three-finger drag on a touchpad. This goddamn app adds it.</p>
-          <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-hero" data-track-target="ms-store" data-track-placement="hero"><img src="badge.svg" alt="Get it from Microsoft" width="161" height="44"></a>
-          <p class="fine">Free. For Windows 10 and 11 with a Precision Touchpad.</p>
-        </div>
-        <figure class="hero-art">
-          <svg class="drag" viewBox="0 0 560 420" role="img" aria-labelledby="drag-title">
-            <title id="drag-title">Three fingers on a touchpad move a window, and lift to drop it.</title>
-            <g class="win">
-              <rect x="40" y="20" width="240" height="160" rx="14" fill="#fff"/>
-              <path d="M54 20h212a14 14 0 0 1 14 14v22H40V34a14 14 0 0 1 14-14z" fill="#dfe8f3"/>
-              <path d="M206 38h12M250 33l10 10M260 33l-10 10" stroke="#5d6b7a" stroke-width="2" stroke-linecap="round"/>
-              <rect x="228" y="33" width="10" height="10" rx="1.5" fill="none" stroke="#5d6b7a" stroke-width="2"/>
-              <rect x="60" y="76" width="70" height="84" rx="8" fill="#0067c0" fill-opacity=".22"/>
-              <rect x="146" y="80" width="114" height="10" rx="5" fill="#cfd6df"/>
-              <rect x="146" y="102" width="96" height="10" rx="5" fill="#cfd6df"/>
-              <rect x="146" y="124" width="104" height="10" rx="5" fill="#cfd6df"/>
-              <path d="M150 32v23.8l6.3-5.6 4.2 9.1 3.9-1.7-4-8.8h7.8z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
-            </g>
-            <rect x="40" y="230" width="480" height="170" rx="20" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
-            <rect class="trail-right" x="170" y="325" width="220" height="10" rx="5" fill="#fff" fill-opacity=".4"/>
-            <rect class="trail-left" x="170" y="325" width="220" height="10" rx="5" fill="#fff" fill-opacity=".4"/>
-            <g class="fingers" fill="#fff">
-              <circle cx="130" cy="338" r="18"/>
-              <circle cx="170" cy="316" r="18"/>
-              <circle cx="210" cy="338" r="18"/>
-            </g>
-          </svg>
-        </figure>
-      </div>
-    </div>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header wrap">
+    <a class="brand" href="/" data-track-target="nav" data-track-placement="header" data-track-detail="home"><img src="icon.svg" alt="" width="38" height="38">Three Damn Fingers</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#features" data-track-target="nav" data-track-placement="header" data-track-detail="features">What it does</a>
+      <a href="#start" data-track-target="nav" data-track-placement="header" data-track-detail="start">Setup</a>
+      <a href="#privacy" data-track-target="nav" data-track-placement="header" data-track-detail="privacy">Privacy</a>
+    </nav>
+    <a class="button" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-header" data-track-target="nav" data-track-placement="header" data-track-detail="ms-store">Get it free</a>
   </header>
 
-  <main>
-    <section id="features" data-track-section="features">
+  <main id="main">
+    <section class="hero glow">
       <div class="wrap">
-        <h2>What it does</h2>
-        <div class="cards">
-          <article class="card">
-            <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Three fingers move a window to the right.">
-              <rect class="ghost" x="36" y="16" width="104" height="66" rx="8"/>
-              <rect class="sheet" x="180" y="16" width="104" height="66" rx="8"/>
-              <path class="bar" d="M188 16h88a8 8 0 0 1 8 8v8H180v-8a8 8 0 0 1 8-8z"/>
-              <rect class="tint" x="190" y="42" width="30" height="30" rx="4"/>
-              <rect class="soft" x="228" y="46" width="46" height="6" rx="3"/>
-              <rect class="soft" x="228" y="60" width="36" height="6" rx="3"/>
-              <rect class="pad" x="30" y="100" width="260" height="66" rx="12"/>
-              <rect class="flow" x="96" y="131" width="128" height="6" rx="3"/>
-              <g class="dot" opacity=".3">
-                <circle cx="78" cy="140" r="9"/>
-                <circle cx="96" cy="128" r="9"/>
-                <circle cx="114" cy="140" r="9"/>
-              </g>
-              <g class="dot">
-                <circle cx="206" cy="140" r="9"/>
-                <circle cx="224" cy="128" r="9"/>
-                <circle cx="242" cy="140" r="9"/>
-              </g>
-            </svg>
-            <h3>Stop holding the goddamn button.</h3>
-            <p>Put three fingers on the touchpad and move them. Lift them to drop. Move windows, files, and text.</p>
-          </article>
-
-          <article class="card">
-            <svg class="art tap" viewBox="0 0 320 180" role="img" aria-label="A tap with three fingers opens a link in a new tab.">
-              <rect class="sheet" x="60" y="12" width="200" height="76" rx="8"/>
-              <path class="bar" d="M68 12h184a8 8 0 0 1 8 8v16H60V20a8 8 0 0 1 8-8z"/>
-              <rect class="sheet" x="66" y="17" width="62" height="19" rx="4"/>
-              <g class="new-tab">
-                <rect class="tab-new" x="133" y="17" width="62" height="19" rx="4"/>
-              </g>
-              <rect class="soft" x="74" y="48" width="150" height="6" rx="3"/>
-              <rect class="dot" x="74" y="61" width="84" height="6" rx="3"/>
-              <rect class="soft" x="74" y="74" width="120" height="6" rx="3"/>
-              <rect class="pad" x="30" y="100" width="260" height="66" rx="12"/>
-              <circle class="ring" cx="160" cy="134" r="26"/>
-              <circle class="ring late" cx="160" cy="134" r="26"/>
-              <g class="dot">
-                <circle cx="142" cy="140" r="9"/>
-                <circle cx="160" cy="128" r="9"/>
-                <circle cx="178" cy="140" r="9"/>
-              </g>
-            </svg>
-            <h3>Middle-click with three goddamn fingers.</h3>
-            <p>No middle button? Tap three fingers to open a link in a new tab.</p>
-          </article>
-
-          <article class="card">
-            <svg class="art fix" viewBox="0 0 320 180" role="img" aria-label="The Windows three-finger gestures change to Nothing, and each mark turns green.">
-              <rect class="sheet" x="14" y="12" width="292" height="156" rx="10"/>
-              <g class="hand" transform="translate(26 22) scale(1.25)">
-                <path class="outer" stroke-width="3.5" d="M6 4V9M8.5 2.8V9M11 3.6V9M13.5 7.8V9M2.4 8.6L6.2 11.2"/>
-                <path class="outer-palm" d="M4.25 7H15.25V11.5A4 4 0 0 1 11.25 15.5H8.25A4 4 0 0 1 4.25 11.5Z"/>
-                <path class="inner" stroke-width="1.5" d="M6 4V9M8.5 2.8V9M11 3.6V9M13.5 7.8V9M2.4 8.6L6.2 11.2"/>
-                <path class="inner-palm" d="M5.25 8H14.25V11.5A3 3 0 0 1 11.25 14.5H8.25A3 3 0 0 1 5.25 11.5Z"/>
-              </g>
-              <text class="text" x="56" y="38" font-size="15" font-weight="600">Three-finger gestures</text>
-              <rect class="bar" x="14" y="54" width="292" height="1.5"/>
-              <g class="row-1">
-                <text class="text" x="56" y="91" font-size="14">Swipes</text>
-                <g class="before">
-                  <circle class="bad-fill" cx="34" cy="86" r="10"/>
-                  <path class="white-line" d="M30 82l8 8M38 82l-8 8"/>
-                  <rect class="bad-ring" x="150" y="70" width="140" height="32" rx="9"/>
-                  <rect class="sheet" x="155" y="74" width="130" height="24" rx="6"/>
-                  <text class="text" x="165" y="90.5" font-size="12.5">Switch apps</text>
-                  <path class="chevron" d="M269 84l4 4 4-4"/>
-                </g>
-                <g class="after">
-                  <circle class="ok-fill" cx="34" cy="86" r="10"/>
-                  <path class="white-line" d="M29.5 86.5l3 3 6-6.5"/>
-                  <rect class="sheet" x="155" y="74" width="130" height="24" rx="6"/>
-                  <text class="text" x="165" y="90.5" font-size="12.5">Nothing</text>
-                  <path class="chevron" d="M269 84l4 4 4-4"/>
-                </g>
-              </g>
-              <g class="row-2">
-                <text class="text" x="56" y="137" font-size="14">Taps</text>
-                <g class="before">
-                  <circle class="bad-fill" cx="34" cy="132" r="10"/>
-                  <path class="white-line" d="M30 128l8 8M38 128l-8 8"/>
-                  <rect class="bad-ring" x="150" y="116" width="140" height="32" rx="9"/>
-                  <rect class="sheet" x="155" y="120" width="130" height="24" rx="6"/>
-                  <text class="text" x="165" y="136.5" font-size="12.5">Search</text>
-                  <path class="chevron" d="M269 130l4 4 4-4"/>
-                </g>
-                <g class="after">
-                  <circle class="ok-fill" cx="34" cy="132" r="10"/>
-                  <path class="white-line" d="M29.5 132.5l3 3 6-6.5"/>
-                  <rect class="sheet" x="155" y="120" width="130" height="24" rx="6"/>
-                  <text class="text" x="165" y="136.5" font-size="12.5">Nothing</text>
-                  <path class="chevron" d="M269 130l4 4 4-4"/>
-                </g>
-              </g>
-            </svg>
-            <h3>Windows gets in the way?</h3>
-            <p>Windows uses three fingers too. The app shows you the goddamn fix, with a live mark on each setting.</p>
-          </article>
+        <h1>Drag with three fingers.</h1>
+        <p class="lead">Put three fingers on your touchpad, move them, and lift. Windows, files, and text move with you. There is no button to hold.</p>
+        <div class="get">
+          <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-hero" data-track-target="ms-store" data-track-placement="hero"><img src="badge.svg" alt="Download from the Microsoft Store" width="161" height="44"></a>
+          <p class="fine">Free. No account, no ads.<br>For Windows 10 and 11.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="works" data-track-section="works">
-      <div class="wrap works">
-        <div>
-          <h2>It tells you if the goddamn thing works.</h2>
-          <p>The card at the top of the settings window turns green when everything is ready.</p>
-          <ul class="checks">
-            <li>Test it: see your fingers on the touchpad.</li>
-            <li>Set the speed and the acceleration of a drag.</li>
-            <li>Set how far your fingers move before a drag starts.</li>
-            <li>Lift your fingers and put them back to keep dragging.</li>
-            <li>Changes apply at once.</li>
-          </ul>
-        </div>
-        <div class="window" aria-hidden="true">
-          <div class="status">
-            <span class="status-mark"></span>
-            <div><strong>It goddamn works</strong><span>Touchpad found. Windows gestures are goddamn off.</span></div>
-          </div>
-          <div class="rows">
-            <div class="row"><span>Drag with three fingers</span><span class="switch"></span></div>
-            <div class="row"><span>Middle-click with a three-finger tap</span><span class="switch"></span></div>
-            <div class="row"><span>Start with goddamn Windows</span><span class="switch"></span></div>
+        <div class="scene" role="img" aria-label="Three fingertips slide to the right on a touchpad. A window with folders moves with them.">
+          <div class="scene-parts" aria-hidden="true">
+            <div class="window drag-start"></div>
+            <div class="drag">
+              <div class="window files">
+                <div class="window-bar"><svg class="folder cobalt"><use href="#folder"/></svg><span>Documents</span><svg class="window-buttons"><use href="#window-buttons"/></svg></div>
+                <div class="files-tools">
+                  <svg class="icon"><use href="#icon-back"/></svg>
+                  <svg class="icon"><use href="#icon-forward"/></svg>
+                  <svg class="icon"><use href="#icon-up"/></svg>
+                  <span class="files-path">Documents</span>
+                  <span class="files-search">Search</span>
+                </div>
+                <div class="files-places">
+                  <span><svg class="icon"><use href="#icon-home"/></svg>Home</span>
+                  <span><svg class="icon"><use href="#icon-desktop"/></svg>Desktop</span>
+                  <span class="now"><svg class="icon"><use href="#icon-document"/></svg>Documents</span>
+                  <span><svg class="icon"><use href="#icon-download"/></svg>Downloads</span>
+                </div>
+                <div class="files-folders">
+                  <span><svg class="folder cobalt"><use href="#folder"/></svg>Plans</span>
+                  <span><svg class="folder sky"><use href="#folder"/></svg>Team</span>
+                  <span><svg class="folder mint"><use href="#folder"/></svg>Archive</span>
+                </div>
+              </div>
+              <svg class="pointer"><use href="#pointer"/></svg>
+            </div>
+            <div class="touchpad"></div>
+            <div class="touch">
+              <svg class="trail" viewBox="-12 -3 15 6">
+                <path stroke="url(#trail-cobalt)" d="M-10.7 1.45Q-6.4 1.45 -2.2 .73"/>
+                <path stroke="url(#trail-sky)" d="M-8.7 -.15Q-4.4 -.15 -.2 -.87"/>
+                <path stroke="url(#trail-mint)" d="M-6.7 1.45Q-2.4 1.45 1.8 .73"/>
+              </svg>
+              <div class="fingertips drag"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="start" data-track-section="start">
-      <div class="wrap">
-        <h2>Before you start</h2>
-        <ol class="steps">
-          <li><strong>Get the app.</strong>
-            <p>It is free in the Microsoft Store. It needs a Windows Precision Touchpad.</p></li>
-          <li><strong>Turn off the Windows gestures.</strong>
-            <p>Open Settings &gt; Bluetooth &amp; devices &gt; Touchpad &gt; Three-finger gestures. Set Swipes and Taps to Nothing. If you forget, the app tells you. Loudly.</p></li>
-          <li><strong>Drag.</strong>
-            <p>Put three fingers on the touchpad and move them. Lift them to drop.</p></li>
+    <section id="features" class="features wrap" data-track-section="features">
+      <h2>Three fingers do the work.</h2>
+      <div class="cards">
+        <article class="card">
+          <svg class="art" viewBox="0 0 400 260" role="img" aria-label="Three fingers move a window to the right.">
+            <g aria-hidden="true">
+              <use href="#small-window" x="56" y="34" opacity=".32"/>
+              <use href="#small-window" x="196" y="20"/>
+              <use href="#pointer" x="267" y="25" width="17" height="25"/>
+              <rect class="art-pad" x="40" y="146" width="320" height="92" rx="18"/>
+              <path class="art-trail" stroke="#2eb9fc" d="M120 194q70-22 142-4"/>
+              <use href="#dots" transform="translate(118 196) scale(9)" opacity=".32"/>
+              <use href="#dots" transform="translate(268 190) scale(11)"/>
+            </g>
+          </svg>
+          <div class="card-text">
+            <h3>Move anything</h3>
+            <p>Windows, files, and selected text follow your fingers. Lift to drop.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <svg class="art" viewBox="0 0 400 260" role="img" aria-label="A tap with three fingers on a link opens a new tab.">
+            <g aria-hidden="true">
+              <rect class="art-paper" x="66" y="18" width="268" height="104" rx="10"/>
+              <path class="art-bar" d="M76 18h248a10 10 0 0 1 10 10v18H66V28a10 10 0 0 1 10-10z"/>
+              <path class="art-tab" d="M76 46V32a6 6 0 0 1 6-6h62a6 6 0 0 1 6 6v14z"/>
+              <path class="art-accent" d="M156 46V32a6 6 0 0 1 6-6h70a6 6 0 0 1 6 6v14z"/>
+              <rect class="art-on-accent" x="168" y="33" width="50" height="6" rx="3"/>
+              <g class="art-line">
+                <rect x="86" y="33" width="44" height="6" rx="3"/>
+                <rect x="82" y="62" width="150" height="7" rx="3.5"/>
+                <rect x="82" y="96" width="126" height="7" rx="3.5"/>
+              </g>
+              <rect class="art-accent" x="82" y="79" width="86" height="7" rx="3.5"/>
+              <rect class="art-image" x="254" y="58" width="64" height="50" rx="6"/>
+              <use href="#pointer" x="149" y="79" width="17" height="25"/>
+              <rect class="art-pad" x="40" y="146" width="320" height="92" rx="18"/>
+              <circle class="art-ring" cx="200" cy="192" r="34" opacity=".7"/>
+              <circle class="art-ring" cx="200" cy="192" r="43" opacity=".28"/>
+              <use href="#dots" transform="translate(200 192) scale(10)"/>
+            </g>
+          </svg>
+          <div class="card-text">
+            <h3>Tap to middle-click</h3>
+            <p>Tap a link with three fingers to open it in a new tab.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <svg class="art" viewBox="0 0 400 260" role="img" aria-label="Three fingers lift at the right side of the touchpad and come back at the left side.">
+            <g aria-hidden="true">
+              <rect class="art-pad" x="40" y="40" width="320" height="186" rx="24"/>
+              <path class="art-trail" stroke="#6a9cf9" d="M96 180q92-34 206-22"/>
+              <use href="#dots" transform="translate(306 160) scale(10)" opacity=".42"/>
+              <path class="art-way" stroke-dasharray="2 9" d="M296 126C262 58 152 52 112 100"/>
+              <path class="art-way" d="M124 88l-14 14 19 4"/>
+              <use href="#dots" transform="translate(104 146) scale(12)"/>
+            </g>
+          </svg>
+          <div class="card-text">
+            <h3>Keep going</h3>
+            <p>Lift your fingers, put them back within half a second, and the same drag goes on.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="works" class="works wrap" data-track-section="works">
+      <div class="works-text">
+        <h2>You see that it works.</h2>
+        <p>The window shows your fingers as they move, so you know at once that everything is ready.</p>
+        <p>When Windows gets in the way, it shows you the two settings to change.</p>
+      </div>
+      <div class="apps" role="img" aria-label="Two windows of the app. The first one asks you to put three fingers on your touchpad, and shows them. The second one says: It works. Touchpad found. Windows gestures are off.">
+        <div class="apps-parts" aria-hidden="true">
+          <div class="window app app-setup">
+            <div class="window-bar"><img src="icon.svg" alt="" width="17" height="17"><span>Three Damn Fingers</span><svg class="window-buttons"><use href="#window-buttons"/></svg></div>
+            <div class="app-stage">
+              <div class="app-steps">
+                <span><span class="mark ok"><svg class="icon"><use href="#icon-tick"/></svg></span>Set up</span>
+                <span class="now"><span class="mark">2</span>Try it</span>
+              </div>
+              <strong>Put three fingers on your touchpad</strong>
+              <p>Move them, and lift. You see them here.</p>
+              <div class="touchpad">
+                <div class="touch">
+                  <svg class="trail" viewBox="-12 -3 15 6">
+                    <path stroke="url(#trail-cobalt)" d="M-8.2 2Q-5.2 1.65 -2.25 .75"/>
+                    <path stroke="url(#trail-sky)" d="M-6.2 .4Q-3.2 .05 -.25 -.85"/>
+                    <path stroke="url(#trail-mint)" d="M-4.2 2Q-1.2 1.65 1.75 .75"/>
+                  </svg>
+                  <div class="fingertips drag"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="window app app-daily">
+            <div class="window-bar"><img src="icon.svg" alt="" width="17" height="17"><span>Three Damn Fingers</span><svg class="window-buttons"><use href="#window-buttons"/></svg></div>
+            <div class="app-stage">
+              <div>
+                <span class="mark ok"><svg class="icon"><use href="#icon-tick"/></svg></span>
+                <strong>It works</strong>
+                <p>Touchpad found. Windows gestures are off.</p>
+              </div>
+              <div class="touchpad">
+                <div class="touch">
+                  <svg class="trail" viewBox="-12 -3 15 6">
+                    <path stroke="url(#trail-cobalt)" d="M-8.2 2Q-5.2 1.65 -2.25 .75"/>
+                    <path stroke="url(#trail-sky)" d="M-6.2 .4Q-3.2 .05 -.25 -.85"/>
+                    <path stroke="url(#trail-mint)" d="M-4.2 2Q-1.2 1.65 1.75 .75"/>
+                  </svg>
+                  <div class="fingertips"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="app-card">
+              <div>Drag with three fingers<span class="switch"></span></div>
+              <div>Middle-click with a three-finger tap<span class="switch"></span></div>
+              <div>Start with Windows<span class="switch"></span></div>
+            </div>
+            <div class="app-card">
+              <div>Speed and timing<svg class="icon"><use href="#icon-open"/></svg></div>
+            </div>
+            <div class="app-links">
+              <b>Rate this app<svg class="icon"><use href="#icon-leave"/></svg></b>
+              <b>Touchpad settings<svg class="icon"><use href="#icon-leave"/></svg></b>
+              <span>Version 1.5.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="start wrap" data-track-section="start">
+      <div class="start-text">
+        <h2>Set up in three steps.</h2>
+        <ol class="steps" role="list">
+          <li>
+            <span class="tip cobalt" aria-hidden="true">1</span>
+            <h3>Get the app</h3>
+            <p>It is free in the Microsoft Store. Your PC needs a Windows Precision Touchpad.</p>
+          </li>
+          <li>
+            <span class="tip sky" aria-hidden="true">2</span>
+            <h3>Turn off two Windows gestures</h3>
+            <p>Windows uses three fingers too. Open <b>Settings &gt; Bluetooth &amp; devices &gt; Touchpad &gt; Three-finger gestures</b>. Set Swipes and Taps to Nothing. The app shows you both.</p>
+          </li>
+          <li>
+            <span class="tip mint" aria-hidden="true">3</span>
+            <h3>Try it</h3>
+            <p>Put three fingers on your touchpad, move them, and lift.</p>
+          </li>
         </ol>
-        <p class="note">Windows blocks input to apps that run as administrator, such as Task Manager. The drag does not work over their windows.</p>
+        <p class="note"><strong>One limit:</strong> the drag does not work over windows of apps that run as administrator, such as Task Manager.</p>
+      </div>
+
+      <div class="settings-stage" role="img" aria-label="The touchpad settings of Windows. Under Three-finger gestures, Swipes and Taps are set to Nothing.">
+        <div class="window settings" aria-hidden="true">
+          <div class="window-bar"><span>Settings</span><svg class="window-buttons"><use href="#window-buttons"/></svg></div>
+          <div class="settings-path">Bluetooth &amp; devices<svg class="icon"><use href="#icon-next"/></svg><b>Touchpad</b></div>
+          <div class="settings-group">
+            <div><b>Three-finger gestures</b><svg class="icon"><use href="#icon-close"/></svg></div>
+            <div><span class="mark ok"><svg class="icon"><use href="#icon-tick"/></svg></span>Swipes<span class="settings-list">Nothing<svg class="icon"><use href="#icon-open"/></svg></span></div>
+            <div><span class="mark ok"><svg class="icon"><use href="#icon-tick"/></svg></span>Taps<span class="settings-list">Nothing<svg class="icon"><use href="#icon-open"/></svg></span></div>
+          </div>
+          <div class="settings-group">
+            <div><b>Four-finger gestures</b><svg class="icon"><use href="#icon-open"/></svg></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="privacy" data-track-section="privacy">
-      <div class="wrap privacy-band">
-        <h2>No data. No ads. No goddamn tracking.</h2>
-        <p>The app never connects to the internet. This website sets no cookies and uses no third-party trackers; it counts visits and button clicks with Cloudflare, without storing personal data. <a href="/privacy" data-track-target="privacy" data-track-placement="privacy-band">Read the privacy policy</a>.</p>
+    <section id="privacy" class="band" data-track-section="privacy">
+      <div class="wrap">
+        <h2>Small, quiet, and private.</h2>
+        <ul class="facts" role="list">
+          <li><h3>Free</h3><p>No purchases and no account.</p></li>
+          <li><h3>Under 1 MB</h3><p>One small app. Nothing else to install.</p></li>
+          <li><h3>Offline</h3><p>It never connects to the internet.</p></li>
+          <li><h3>Windows 10 and 11</h3><p>On Intel, AMD, and ARM PCs with a Precision Touchpad.</p></li>
+        </ul>
+        <p class="more"><a href="/privacy" data-track-target="privacy" data-track-placement="privacy-band">Read the privacy policy</a></p>
       </div>
+    </section>
+
+    <section class="download wrap" data-track-section="download">
+      <h2>Get <span class="name">Three Damn Fingers.</span></h2>
+      <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-footer" data-track-target="ms-store" data-track-placement="footer-cta"><img src="badge.svg" alt="Download from the Microsoft Store" width="161" height="44"></a>
+      <p class="fine">Free in the Microsoft Store.</p>
     </section>
   </main>
 
-  <footer>
-    <div class="get" data-track-section="download">
-      <div class="wrap">
-        <h2>Get the goddamn app.</h2>
-        <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-footer" data-track-target="ms-store" data-track-placement="footer-cta"><img src="badge.svg" alt="Get it from Microsoft" width="161" height="44"></a>
-        <p class="fine">Free. It needs no account and no internet connection.</p>
-      </div>
-    </div>
-    <div class="wrap site-footer">
-      <p><a href="/privacy" data-track-target="privacy" data-track-placement="footer">Privacy policy</a> &middot; <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="footer">Support</a></p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 AJ Hsu</p>
       <p>Windows is a trademark of the Microsoft group of companies.</p>
+      <p><a href="/privacy" data-track-target="privacy" data-track-placement="footer">Privacy</a> <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="footer">Support</a></p>
     </div>
   </footer>
+
+  <!-- The shapes that the pictures share. style.css gives them their colors and sizes. -->
+  <svg class="shapes" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".48"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="trail-cobalt"><stop stop-color="#6a9cf9" stop-opacity="0"/><stop offset=".4" stop-color="#6a9cf9" stop-opacity=".2"/><stop offset="1" stop-color="#6a9cf9" stop-opacity=".78"/></linearGradient>
+      <linearGradient id="trail-sky"><stop stop-color="#2eb9fc" stop-opacity="0"/><stop offset=".4" stop-color="#2eb9fc" stop-opacity=".2"/><stop offset="1" stop-color="#2eb9fc" stop-opacity=".78"/></linearGradient>
+      <linearGradient id="trail-mint"><stop stop-color="#1bdfbd" stop-opacity="0"/><stop offset=".4" stop-color="#1bdfbd" stop-opacity=".2"/><stop offset="1" stop-color="#1bdfbd" stop-opacity=".78"/></linearGradient>
+
+      <g id="dots">
+        <circle cx="-2" cy=".8" r="1" fill="#6a9cf9"/>
+        <circle cx="0" cy="-.8" r="1" fill="#2eb9fc"/>
+        <circle cx="2" cy=".8" r="1" fill="#1bdfbd"/>
+      </g>
+      <g id="small-window">
+        <rect class="art-paper" width="150" height="98" rx="9"/>
+        <path class="art-bar" d="M9 0h132a9 9 0 0 1 9 9v12H0V9a9 9 0 0 1 9-9z"/>
+        <rect class="art-image" x="11" y="32" width="52" height="54" rx="6"/>
+        <g class="art-line">
+          <rect x="74" y="36" width="62" height="7" rx="3.5"/>
+          <rect x="74" y="52" width="50" height="7" rx="3.5"/>
+          <rect x="74" y="68" width="56" height="7" rx="3.5"/>
+        </g>
+      </g>
+    </defs>
+
+    <symbol id="pointer" viewBox="0 0 22 32"><path fill="#fff" stroke="#15161c" stroke-width="1.6" stroke-linejoin="round" d="M1 1v23.8l6.3-5.6 4.2 9.1 3.9-1.7-4-8.8h7.8z"/></symbol>
+    <symbol id="folder" viewBox="0 0 64 50">
+      <path class="folder-back" d="M3 9.5A5.5 5.5 0 0 1 8.5 4h14.2a5 5 0 0 1 3.5 1.4L31 10h24.5a5.5 5.5 0 0 1 5.5 5.5V40H3z"/>
+      <path fill="currentColor" d="M3 19a4.5 4.5 0 0 1 4.5-4.5h49A4.5 4.5 0 0 1 61 19v22.5a5.5 5.5 0 0 1-5.5 5.5h-47A5.5 5.5 0 0 1 3 41.5z"/>
+      <path fill="url(#shine)" d="M3 19a4.5 4.5 0 0 1 4.5-4.5h49A4.5 4.5 0 0 1 61 19v22.5a5.5 5.5 0 0 1-5.5 5.5h-47A5.5 5.5 0 0 1 3 41.5z"/>
+      <path stroke="#fff" stroke-opacity=".7" stroke-linecap="round" d="M7.5 15.2h49"/>
+    </symbol>
+    <symbol id="window-buttons" viewBox="0 0 138 40"><path d="M18 20h11"/><rect class="maximize" x="63.5" y="14.5" width="11" height="11" rx="1.6"/><path d="M109 14.5l11 11M120 14.5l-11 11"/></symbol>
+
+    <symbol id="icon-back" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></symbol>
+    <symbol id="icon-forward" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 16 16"><path d="M2.5 7.2L8 2.8l5.5 4.4V13a.7.7 0 0 1-.7.7H9.9V9.8H6.1v3.9H3.2a.7.7 0 0 1-.7-.7z"/></symbol>
+    <symbol id="icon-desktop" viewBox="0 0 16 16"><path d="M2.5 3h11a.7.7 0 0 1 .7.7v6.6a.7.7 0 0 1-.7.7h-11a.7.7 0 0 1-.7-.7V3.7a.7.7 0 0 1 .7-.7zM5.5 13.5h5M8 11v2.5"/></symbol>
+    <symbol id="icon-document" viewBox="0 0 16 16"><path d="M4.2 2h5l3.3 3.3v8a.7.7 0 0 1-.7.7H4.2a.7.7 0 0 1-.7-.7V2.7a.7.7 0 0 1 .7-.7zM9 2.2v3.3h3.3"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 16 16"><path d="M8 2.5v7.3M4.8 6.9L8 10.1l3.2-3.2M2.8 13.3h10.4"/></symbol>
+    <symbol id="icon-tick" viewBox="0 0 16 16"><path stroke-width="2.4" d="M3.2 8.4l3.2 3.2 6.4-6.8"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 12 12"><path d="M2.2 4.2L6 8l3.8-3.8"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 12 12"><path d="M2.2 7.8L6 4l3.8 3.8"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 12 12"><path d="M4.2 2.2L8 6 4.2 9.8"/></symbol>
+    <symbol id="icon-leave" viewBox="0 0 12 12"><path d="M3 9l6-6M4.2 3H9v4.8"/></symbol>
+  </svg>
   <script src="/track.js" defer data-site="threedamnfingers"></script>
 </body>
 </html>

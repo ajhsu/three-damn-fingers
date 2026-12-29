@@ -8,14 +8,24 @@
   <link rel="canonical" href="https://threedamnfingers.com/privacy">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <meta name="theme-color" content="#0067c0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#92ddf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#174b66" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap"><a href="./"><img src="icon.svg" alt="" width="28" height="28"> Three Damn Fingers</a></div>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header wrap">
+    <a class="brand" href="./" data-track-target="nav" data-track-placement="header" data-track-detail="home"><img src="icon.svg" alt="" width="38" height="38">Three Damn Fingers</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./#features" data-track-target="nav" data-track-placement="header" data-track-detail="features">What it does</a>
+      <a href="./#start" data-track-target="nav" data-track-placement="header" data-track-detail="start">Setup</a>
+      <a href="/privacy" aria-current="page" data-track-target="nav" data-track-placement="header" data-track-detail="privacy">Privacy</a>
+    </nav>
+    <a class="button" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-header" data-track-target="nav" data-track-placement="header" data-track-detail="ms-store">Get it free</a>
   </header>
 
-  <main class="doc">
+  <main id="main" class="policy glow">
     <h1>Privacy policy</h1>
     <p class="date">Last changed: December 19, 2026</p>
 
@@ -100,9 +110,12 @@
       <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="body">GitHub Issues</a>.</p>
   </main>
 
-  <footer class="wrap site-footer">
-    <p><a href="./">Home</a> &middot; <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="footer">Support</a></p>
-    <p>Windows is a trademark of the Microsoft group of companies.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 AJ Hsu</p>
+      <p>Windows is a trademark of the Microsoft group of companies.</p>
+      <p><a href="./">Home</a> <a href="https://github.com/ajhsu/three-damn-fingers/issues" data-track-target="github-issues" data-track-placement="footer">Support</a></p>
+    </div>
   </footer>
   <script src="/track.js" defer data-site="threedamnfingers"></script>
 </body>

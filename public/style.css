@@ -1,872 +1,1695 @@
+/* The website of Three Damn Fingers. First come the colors, then the page from top to bottom, then
+   the pictures, and at the end the motion and the smaller screens. The pictures are HTML and SVG.
+   Their sizes are in em, so the font size of a picture scales all of it. */
+
 :root {
   color-scheme: light dark;
-  --accent: #0067c0;
-  --ink: #1b1b1b;
-  --muted: #5d5d5d;
-  --page: #f3f3f3;
-  --card: #ffffff;
-  --line: #e1e1e1;
-  --pad: #eef1f5;
-  --pad-line: #c9ced6;
-  --ok: #0f7b0f;
-  --ok-fill: #dff6dd;
-  --ok-line: #bae5be;
-  --bad: #c42b1c;
-  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  line-height: 1.55;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --margin: clamp(1.25rem, 5vw, 4.5rem);
+  --header: 5.25rem;
+
+  /* The colors of the design, and a deeper tone of each one */
+  --cobalt: #6a9cf9;
+  --sky: #2eb9fc;
+  --mint: #1bdfbd;
+  --deep-cobalt: #5987df;
+  --deep-sky: #289fe2;
+  --deep-aqua: #1ab0ce;
+  --deep-mint: #18bfae;
+
+  /* The same light from four sides, by day and by night */
+  --day:
+    radial-gradient(circle at 4% 86%, rgb(106 156 249 / 0.5), transparent 42%),
+    radial-gradient(circle at 36% -6%, rgb(46 185 252 / 0.5), transparent 34%),
+    radial-gradient(circle at 98% 4%, rgb(30 209 231 / 0.5), transparent 40%),
+    radial-gradient(circle at 84% 108%, rgb(27 223 189 / 0.5), transparent 38%),
+    linear-gradient(160deg, #f6f7fd, #ecf5fd 50%, #ecf8fb);
+  --night:
+    radial-gradient(circle at 4% 86%, rgb(106 156 249 / 0.32), transparent 42%),
+    radial-gradient(circle at 36% -6%, rgb(46 185 252 / 0.32), transparent 34%),
+    radial-gradient(circle at 98% 4%, rgb(30 209 231 / 0.32), transparent 40%),
+    radial-gradient(circle at 84% 108%, rgb(27 223 189 / 0.32), transparent 38%),
+    linear-gradient(160deg, #0e1020, #151f38 55%, #182234);
+  --day-glass: linear-gradient(rgb(255 255 255 / 0.76), rgb(255 255 255 / 0.5));
+  --day-glass-edge: inset 0 0 0 2px rgb(255 255 255 / 0.9), 0 0 0 1px rgb(56 58 104 / 0.12);
+  --night-glass: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.08));
+  --night-glass-edge: inset 0 0 0 2px rgb(255 255 255 / 0.28);
+
+  /* The page */
+  --page: #fbfbfe;
+  --ink: #15172a;
+  --muted: #4a4d63;
+  --accent: #1a5fc4;
+  --line: rgb(44 46 88 / 0.14);
+  --button: #15172a;
+  --on-button: #fff;
+  --card: #fff;
+  --card-edge: 0 0 0 1px rgb(44 46 88 / 0.09), 0 18px 44px rgb(56 58 104 / 0.09);
+  --band: linear-gradient(160deg, rgb(46 185 252 / 0.12), rgb(106 156 249 / 0.1) 60%, rgb(30 209 231 / 0.12)), #fff;
+  --glow: var(--day);
+  --glass: var(--day-glass);
+  --glass-edge: var(--day-glass-edge);
+  --shadow: rgb(50 52 100 / 0.24);
+
+  /* The windows in the pictures */
+  --window: #fff;
+  --window-bar: #f5f6fb;
+  --window-side: #eff8ff;
+  --window-now: #dbf3fe;
+  --window-field: #f4f7fc;
+  --window-ink: #1c1d26;
+  --window-muted: #5a6074;
+  --window-line: rgb(20 40 90 / 0.12);
+  --window-ok: #0f8a3c;
+  --window-before: rgb(255 255 255 / 0.34);
+
+  /* The drawings of the features */
+  --art: linear-gradient(160deg, rgb(46 185 252 / 0.2), rgb(106 156 249 / 0.17) 60%, rgb(30 209 231 / 0.2)), #fff;
+  --art-paper: #fff;
+  --art-bar: #e1f1fd;
+  --art-line: #c7d8e7;
+  --art-image: #8cd9fd;
+  --art-edge: rgb(44 46 88 / 0.14);
+  --art-pad: rgb(255 255 255 / 0.7);
+  --art-pad-edge: rgb(90 92 140 / 0.22);
+  --art-accent: #3f8ff0;
+  --art-on-accent: #fff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #4cc2ff;
-    --ink: #f3f3f3;
-    --muted: #b8b8b8;
-    --page: #1c1c1c;
-    --card: #2b2b2b;
-    --line: #3d3d3d;
-    --pad: #333840;
-    --pad-line: #555b64;
-    --ok: #6ccb5f;
-    --ok-fill: #233823;
-    --ok-line: #355f35;
-    --bad: #ff99a4;
+    --page: #0e1020;
+    --ink: #f5f6fb;
+    --muted: #c3c7de;
+    --accent: #8fd0ff;
+    --line: rgb(255 255 255 / 0.14);
+    --button: #fff;
+    --on-button: #111322;
+    --card: #1b2339;
+    --card-edge: 0 0 0 1px rgb(255 255 255 / 0.12);
+    --band: linear-gradient(160deg, rgb(46 185 252 / 0.1), rgb(106 156 249 / 0.07) 60%, rgb(30 209 231 / 0.1)), #161d33;
+    --glow: var(--night);
+    --glass: var(--night-glass);
+    --glass-edge: var(--night-glass-edge);
+    --shadow: rgb(0 0 0 / 0.5);
+
+    --window: #202a38;
+    --window-bar: #2a3544;
+    --window-side: #253140;
+    --window-now: #33495e;
+    --window-field: #2b3645;
+    --window-ink: #fff;
+    --window-muted: #cbcfdb;
+    --window-line: rgb(255 255 255 / 0.12);
+    --window-ok: #2fbf6b;
+    --window-before: rgb(255 255 255 / 0.09);
+
+    --art: radial-gradient(circle at 50% 85%, rgb(106 156 249 / 0.3), transparent 74%), #1c263e;
+    --art-paper: #2c354c;
+    --art-bar: #3f475c;
+    --art-line: #6a7288;
+    --art-image: #2eb9fc;
+    --art-edge: rgb(255 255 255 / 0.16);
+    --art-pad: rgb(255 255 255 / 0.06);
+    --art-pad-edge: rgb(255 255 255 / 0.2);
+    --art-accent: #8fd0ff;
+    --art-on-accent: #12243b;
   }
 }
 
-* {
+/* The page */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-size: 1.0625rem;
-}
-
-a {
-  color: var(--accent);
-}
-
-a:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-  border-radius: 4px;
+  font: 1.125rem/1.5 var(--display);
 }
 
 h1,
 h2,
 h3 {
-  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-weight: 600;
-  line-height: 1.15;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
 }
 
-svg {
-  display: block;
-  width: 100%;
-  height: auto;
+h2 {
+  font-size: clamp(2.125rem, 1.6rem + 2.4vw, 3.375rem);
+}
+
+h3 {
+  font-size: 1.6875rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .wrap {
-  width: min(1120px, 100% - 3rem);
+  width: calc(100% - 2 * var(--margin));
+  max-width: 81rem;
   margin-inline: auto;
 }
 
-/* The top of the page: the blue billboard of the Store banners. */
-.hero {
-  background: linear-gradient(135deg, #0054a6, #0078d4);
-  color: #fff;
-  padding: 2.5rem 0 4rem;
-  overflow: hidden;
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 650;
 }
 
-.hero a {
-  color: #fff;
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* The light behind the top of a page. It starts under the header and fades into the page. */
+.glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--header)) 0 -5rem;
+  z-index: -1;
+  background: linear-gradient(transparent 82%, var(--page)), var(--glow);
+}
+
+/* The header */
+.site-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--header);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 0 0 3rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  color: inherit;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+.site-nav {
+  display: flex;
+  gap: 2.125rem;
+  margin-right: 2.125rem;
+}
+
+.site-nav a {
+  padding-block: 0.625rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.button {
+  display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.375rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--on-button);
+  font-size: 1rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--button) 84%, var(--accent));
+}
+
+/* The first screen */
+.hero {
+  padding: 1.625rem 0 1.25rem;
+  text-align: center;
 }
 
 .hero h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 1.39rem + 5.57vw, 5.5rem);
 }
 
 .lead {
-  max-width: 32rem;
-  margin: 1.25rem 0 2rem;
-  color: rgb(255 255 255 / 0.9);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  max-width: 47.5rem;
+  margin: 1.25rem auto 1.75rem;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1.02rem + 0.46vw, 1.4375rem);
+}
+
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem 1.375rem;
 }
 
 .badge {
-  display: inline-block;
-  border-radius: 8px;
+  display: block;
+  width: fit-content;
+  border-radius: 6px;
 }
 
 .badge img {
   display: block;
-  width: 210px;
-  height: auto;
+  width: auto;
+  height: 3.75rem;
 }
 
 .fine {
-  margin: 0.9rem 0 0;
-  color: rgb(255 255 255 / 0.8);
-  font-size: 0.95rem;
+  color: var(--muted);
+  font-size: 1.03rem;
+  line-height: 1.45;
 }
 
-.hero-art {
-  margin: 0;
+.get .fine {
+  text-align: left;
 }
 
-/* The drag in the hero: the fingers land, move the window, lift, and do it back. */
-.drag .win {
-  animation: win 7s ease-in-out infinite;
-}
-
-.drag .fingers {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: fingers 7s ease-in-out infinite;
-}
-
-.drag .trail-right,
-.drag .trail-left {
-  transform-box: fill-box;
-  opacity: 0;
-}
-
-.drag .trail-right {
-  transform-origin: left center;
-  animation: trail-right 7s ease-in-out infinite;
-}
-
-.drag .trail-left {
-  transform-origin: right center;
-  animation: trail-left 7s ease-in-out infinite;
-}
-
-@keyframes win {
-  0%,
-  8% {
-    transform: translateX(0);
-  }
-  45%,
-  68% {
-    transform: translateX(220px);
-  }
-  90%,
-  100% {
-    transform: translateX(0);
-  }
-}
-
-@keyframes fingers {
-  0% {
-    opacity: 0;
-    transform: translateX(0) scale(0.7);
-  }
-  8% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-  45% {
-    opacity: 1;
-    transform: translateX(220px) scale(1);
-  }
-  52%,
-  60% {
-    opacity: 0;
-    transform: translateX(220px) scale(0.7);
-  }
-  68% {
-    opacity: 1;
-    transform: translateX(220px) scale(1);
-  }
-  90% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-  97%,
-  100% {
-    opacity: 0;
-    transform: translateX(0) scale(0.7);
-  }
-}
-
-@keyframes trail-right {
-  0%,
-  8% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  9% {
-    opacity: 1;
-  }
-  45% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  52%,
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes trail-left {
-  0%,
-  68% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  69% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  97%,
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-/* Sections */
-section {
-  padding: 4.5rem 0 0;
-}
-
-section > .wrap > h2,
-.section-title {
-  margin: 0 0 1.5rem;
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+/* What it does */
+.features {
+  padding: 6.75rem 0 6rem;
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.625rem;
+  margin-top: 3.25rem;
 }
 
 .card {
+  overflow: hidden;
+  border-radius: 1.625rem;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1.5rem;
+  box-shadow: var(--card-edge);
 }
 
-.card h3 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1.35rem;
+.card-text {
+  padding: 1.625rem clamp(1.25rem, 2.1vw, 1.875rem) 2.125rem;
 }
 
 .card p {
-  margin: 0;
+  margin-top: 0.625rem;
   color: var(--muted);
 }
 
-.art {
-  border-radius: 12px;
-  background: var(--page);
-}
-
-/* Shared parts of the pictures */
-.pad {
-  fill: var(--pad);
-  stroke: var(--pad-line);
-  stroke-width: 2;
-}
-
-.dot {
-  fill: var(--accent);
-}
-
-.ghost {
-  fill: none;
-  stroke: var(--pad-line);
-  stroke-width: 2;
-  stroke-dasharray: 6 6;
-}
-
-.sheet {
-  fill: var(--card);
-  stroke: var(--line);
-  stroke-width: 1.5;
-}
-
-.bar {
-  fill: var(--pad);
-}
-
-.ink {
-  fill: var(--ink);
-}
-
-.soft {
-  fill: var(--pad-line);
-}
-
-.tint {
-  fill: var(--accent);
-  opacity: 0.25;
-}
-
-.flow {
-  fill: var(--accent);
-  opacity: 0.35;
-}
-
-.text {
-  fill: var(--ink);
-  font-family: inherit;
-}
-
-.text-muted {
-  fill: var(--muted);
-  font-family: inherit;
-}
-
-.text-accent {
-  fill: var(--accent);
-  font-family: inherit;
-  font-weight: 600;
-}
-
-.white-line {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.bad-fill {
-  fill: var(--bad);
-}
-
-.ok-fill {
-  fill: var(--ok);
-}
-
-.bad-ring {
-  fill: none;
-  stroke: var(--bad);
-  stroke-width: 2.5;
-}
-
-.chevron {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The tap: rings spread from the fingers, and a new tab opens. */
-.tap .ring {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: ring 2.8s ease-out infinite;
-}
-
-.tap .ring.late {
-  animation-delay: 0.25s;
-}
-
-.tap .new-tab {
-  opacity: 0;
-  animation: new-tab 2.8s ease-out infinite;
-}
-
-.tab-new {
-  fill: var(--card);
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-
-@keyframes ring {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.5);
-  }
-  60%,
-  100% {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-}
-
-@keyframes new-tab {
-  0%,
-  12% {
-    opacity: 0;
-  }
-  22%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* The fix: each Windows list changes to Nothing, and its mark turns green. */
-.fix .after {
-  opacity: 0;
-}
-
-.fix .row-1 .before {
-  animation: before-1 7s infinite;
-}
-
-.fix .row-1 .after {
-  animation: after-1 7s infinite;
-}
-
-.fix .row-2 .before {
-  animation: before-2 7s infinite;
-}
-
-.fix .row-2 .after {
-  animation: after-2 7s infinite;
-}
-
-@keyframes before-1 {
-  0%,
-  30% {
-    opacity: 1;
-  }
-  34%,
-  92% {
-    opacity: 0;
-  }
-  96%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes after-1 {
-  0%,
-  30% {
-    opacity: 0;
-  }
-  34%,
-  92% {
-    opacity: 1;
-  }
-  96%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes before-2 {
-  0%,
-  55% {
-    opacity: 1;
-  }
-  59%,
-  92% {
-    opacity: 0;
-  }
-  96%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes after-2 {
-  0%,
-  55% {
-    opacity: 0;
-  }
-  59%,
-  92% {
-    opacity: 1;
-  }
-  96%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* The hand of the Windows three-finger gestures: a line around three fingers up and a thumb. */
-.hand .outer {
-  fill: none;
-  stroke: var(--ink);
-  stroke-linecap: round;
-}
-
-.hand .outer-palm {
-  fill: var(--ink);
-}
-
-.hand .inner {
-  fill: none;
-  stroke: var(--card);
-  stroke-linecap: round;
-}
-
-.hand .inner-palm {
-  fill: var(--card);
-}
-
-/* It tells you if it works */
+/* The app: the text, and two of its windows */
 .works {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 3rem;
   align-items: center;
+  padding: 2.125rem 0 7rem;
 }
 
-.works h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-}
-
-.works > div > p {
-  margin: 0 0 1.25rem;
+.works-text p {
+  margin-top: 1.375rem;
   color: var(--muted);
+  font-size: 1.25rem;
 }
 
-.checks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* The setup: the settings of Windows, and the three steps */
+.start {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5rem;
+  padding-bottom: 7rem;
+  scroll-margin-top: 4rem;
 }
 
-.checks li {
-  position: relative;
-  margin: 0.6rem 0;
-  padding-left: 2rem;
-}
-
-.checks li::before {
-  content: "";
-  position: absolute;
-  top: 0.3rem;
-  left: 0;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: var(--ok);
-}
-
-.checks li::after {
-  content: "";
-  position: absolute;
-  top: 0.55rem;
-  left: 0.38rem;
-  width: 0.28rem;
-  height: 0.5rem;
-  border: solid #fff;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-/* A picture of the settings window, made of boxes. */
-.window {
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1rem;
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.12);
-}
-
-.status {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--ok-line);
-  border-radius: 10px;
-  background: var(--ok-fill);
-}
-
-.status-mark {
-  flex: none;
-  position: relative;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  background: var(--ok);
-}
-
-.status-mark::after {
-  content: "";
-  position: absolute;
-  top: 0.45rem;
-  left: 0.78rem;
-  width: 0.5rem;
-  height: 0.95rem;
-  border: solid #fff;
-  border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
-}
-
-.status strong {
-  display: block;
-  font-size: 1.2rem;
-}
-
-.status span {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.rows {
-  margin-top: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--card);
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 1.1rem;
-}
-
-.row + .row {
-  border-top: 1px solid var(--line);
-}
-
-.switch {
-  flex: none;
-  position: relative;
-  width: 2.5rem;
-  height: 1.25rem;
-  border-radius: 1rem;
-  background: var(--accent);
-}
-
-.switch::after {
-  content: "";
-  position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .switch::after {
-    background: #1c1c1c;
-  }
-}
-
-/* Before you start */
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
 }
 
 .steps li {
   position: relative;
-  padding: 1.5rem;
-  padding-top: 4.25rem;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
-  counter-increment: step;
+  padding-left: 4.125rem;
 }
 
-.steps li::before {
-  content: counter(step);
+.steps .tip {
   position: absolute;
-  top: 1.25rem;
-  left: 1.5rem;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--card);
-  font-weight: 600;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #15172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.steps h3 {
+  padding-top: 0.5rem;
+  font-size: 1.5rem;
 }
 
 .steps p {
-  margin: 0.5rem 0 0;
+  margin-top: 0.375rem;
   color: var(--muted);
+}
+
+.steps b,
+.note strong {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .note {
-  margin: 1.25rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-/* No data */
-.privacy-band {
-  padding: 2rem;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  margin-top: 2.25rem;
+  padding: 1.125rem 1.375rem;
+  border-radius: 1.125rem;
   background: var(--card);
-  text-align: center;
-}
-
-.privacy-band h2 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-}
-
-.privacy-band p {
-  margin: 0;
+  box-shadow: var(--card-edge);
   color: var(--muted);
 }
 
-/* Get it */
-.get {
-  margin-top: 4.5rem;
-  padding: 4rem 0;
-  background: linear-gradient(135deg, #0054a6, #0078d4);
-  color: #fff;
+/* The four facts */
+.band {
+  padding: 5.75rem 0;
+  background: var(--band);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.25rem;
+  margin-top: 2.75rem;
+}
+
+.facts h3 {
+  font-size: 2.125rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.facts p {
+  margin-top: 0.625rem;
+  color: var(--muted);
+  font-size: 1.09rem;
+  line-height: 1.45;
+}
+
+.more {
+  margin-top: 1.5rem;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* The last call to action, and the footer */
+.download {
+  padding: 6.5rem 0 6rem;
   text-align: center;
 }
 
-.get h2 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(2rem, 4vw, 3rem);
+.download h2 {
+  font-size: clamp(1.5rem, 7.8vw, 3.75rem);
 }
 
-.get .fine {
-  margin-top: 1rem;
+.name {
+  white-space: nowrap;
+}
+
+.download .badge {
+  margin: 2.125rem auto 1.125rem;
 }
 
 .site-footer {
-  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.9rem;
-  text-align: center;
+  font-size: 0.9375rem;
 }
 
-.site-footer p {
-  margin: 0.35rem 0;
+.site-footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0 1.75rem;
 }
 
-/* The privacy policy and the missing page */
-.topbar {
-  padding: 1rem 0;
-  background: linear-gradient(135deg, #0054a6, #0078d4);
-}
-
-.topbar a {
+.site-footer a {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  color: #fff;
-  font-weight: 600;
+  min-height: 2.25rem;
+  color: inherit;
   text-decoration: none;
 }
 
-.doc {
-  width: min(46rem, 100% - 3rem);
-  margin: 0 auto;
-  padding: 2.5rem 0 3rem;
+.site-footer a + a {
+  margin-left: 1.25rem;
 }
 
-.doc h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+/* The privacy policy, and the page for a missing address */
+.policy {
+  padding: 3.25rem max(var(--margin), (100% - 46rem) / 2) 6rem;
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
-.doc h2 {
-  margin: 2.25rem 0 0.5rem;
-  font-size: 1.35rem;
+.policy::before {
+  bottom: auto;
+  height: 38rem;
 }
 
-.doc li {
-  margin: 0.5rem 0;
+.policy h1 {
+  font: 700 clamp(2.5rem, 2rem + 2.2vw, 4rem) / 1.05 var(--display);
 }
 
-.date {
+.policy h2 {
+  margin-top: 2.75rem;
+  font: 700 1.6875rem/1.15 var(--display);
+}
+
+.policy p,
+.policy ul {
+  margin-top: 1rem;
+}
+
+.policy ul {
+  padding-left: 1.375rem;
+  list-style: disc;
+}
+
+.policy li + li {
+  margin-top: 0.625rem;
+}
+
+.policy li::marker {
+  color: var(--accent);
+}
+
+.policy .date {
+  margin: 0.875rem 0 2rem;
   color: var(--muted);
 }
 
 code {
   font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
   font-size: 0.92em;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 860px) {
-  .hero-grid,
-  .works {
-    grid-template-columns: 1fr;
+.missing {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  min-height: calc(100vh - var(--header));
+  min-height: calc(100svh - var(--header));
+  padding: 2rem var(--margin) calc(2rem + var(--header));
+  text-align: center;
+}
+
+.missing::before {
+  bottom: 0;
+}
+
+/* The fingertips stand around the middle of their box, which has no width. */
+.missing .fingertips {
+  position: relative;
+  top: 1.8em;
+  height: 3.6em;
+  margin-bottom: 0.5em;
+  font-size: 1.75rem;
+}
+
+.missing h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.9vw, 3.75rem);
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+/* The pictures */
+
+.shapes {
+  position: absolute;
+}
+
+/* A line icon, the size of the text around it */
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pointer {
+  filter: drop-shadow(0 0.15em 0.3em rgb(0 0 0 / 0.28));
+}
+
+.folder.cobalt {
+  color: var(--cobalt);
+  --deep: var(--deep-cobalt);
+}
+
+.folder.sky {
+  color: var(--sky);
+  --deep: var(--deep-sky);
+}
+
+.folder.mint {
+  color: var(--mint);
+  --deep: var(--deep-mint);
+}
+
+.folder-back {
+  fill: var(--deep);
+}
+
+/* A glossy fingertip. Each layer of light is a gradient, from the top one to the base. */
+.tip {
+  border-radius: 50%;
+  box-shadow: 0 0.45em 1em var(--shadow), inset 0 0.07em 0.18em rgb(255 255 255 / 0.8);
+}
+
+.tip.cobalt {
+  background:
+    radial-gradient(45% 45% at 65% 0%, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(45% 45% at 55% 55%, rgb(195 207 228 / 0.85), transparent),
+    radial-gradient(62% 62% at 100% 75%, #93e6f2, transparent),
+    radial-gradient(70% 70% at 0% 100%, rgb(46 185 252 / 0.95), transparent),
+    radial-gradient(65% 65% at 10% 5%, #6a9cf9, transparent),
+    linear-gradient(135deg, #81aaf5, #92d0f5);
+}
+
+.tip.sky {
+  background:
+    radial-gradient(40% 40% at 60% 0%, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(55% 55% at 0% 100%, rgb(11 183 224 / 0.9), transparent),
+    radial-gradient(60% 60% at 100% 100%, rgb(30 209 231 / 0.95), transparent),
+    radial-gradient(60% 60% at 0% 0%, rgb(101 196 250 / 0.95), transparent),
+    linear-gradient(135deg, #2eb9fc, #1ed1e7);
+}
+
+.tip.mint {
+  background:
+    radial-gradient(55% 55% at 70% 100%, rgb(23 207 175 / 0.8), transparent),
+    radial-gradient(50% 50% at 15% 0%, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(60% 60% at 100% 0%, rgb(30 209 231 / 0.95), transparent),
+    radial-gradient(65% 65% at 0% 100%, rgb(161 239 218 / 0.95), transparent),
+    linear-gradient(135deg, #1bdfbd, #56ddef);
+}
+
+/* Three fingertips on a touchpad, and a trail behind each one. The radius of a fingertip is 1em, and
+   1px in the drawing of the trails. */
+.touchpad {
+  background: var(--glass);
+  box-shadow: var(--glass-edge), 0 0.6em 1.6em var(--shadow);
+}
+
+.touch,
+.trail,
+.fingertips,
+.fingertips .tip {
+  position: absolute;
+}
+
+.trail {
+  top: -3em;
+  left: -12em;
+  width: 15em;
+  height: 6em;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.trail path {
+  transform-box: fill-box;
+  transform-origin: right;
+}
+
+.fingertips .tip {
+  top: -0.2em;
+  left: -3em;
+  width: 2em;
+  height: 2em;
+}
+
+.fingertips .tip:nth-child(2) {
+  top: -1.8em;
+  left: -1em;
+}
+
+.fingertips .tip:nth-child(3) {
+  left: 1em;
+}
+
+/* A window */
+.window {
+  overflow: hidden;
+  border-radius: 0.68em;
+  background: var(--window);
+  color: var(--window-ink);
+  font-family: var(--text);
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 2em 5em var(--shadow), 0 0.4em 1em var(--shadow), 0 0 0 1px var(--window-line);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.5em;
+  padding-left: 0.9em;
+  background: var(--window-bar);
+}
+
+.window-bar span {
+  font-size: 0.88em;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.window-buttons {
+  flex: none;
+  width: 8.6em;
+  height: 2.5em;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+
+.maximize {
+  opacity: var(--maximize, 1);
+}
+
+/* A green mark with a tick, or a number */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.44em;
+  height: 1.44em;
+  border-radius: 50%;
+  background: var(--window-accent);
+  color: var(--window-on-accent);
+  line-height: 1;
+}
+
+.mark.ok {
+  background: var(--window-ok);
+  color: #fff;
+}
+
+.mark .icon {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+/* The first picture: a window that three fingertips drag. It shows the end of the drag. The 1rem in
+   its font size leaves space for the scroll bar, which 100vw does not count. */
+.scene {
+  position: relative;
+  width: 48.75em;
+  height: 27.75em;
+  margin: 3.6875rem auto 0;
+  font-size: min(1rem, (100vw - 2 * var(--margin) - 1rem) / 48.75);
+}
+
+.scene-parts,
+.scene-parts > *,
+.scene .window,
+.pointer {
+  position: absolute;
+}
+
+.scene-parts,
+.scene-parts > .drag {
+  inset: 0;
+}
+
+.scene .window {
+  width: 30em;
+  height: 19.375em;
+}
+
+/* The place where the drag started */
+.drag-start {
+  top: 2.125em;
+  left: 0;
+  background: linear-gradient(rgb(20 40 90 / 0.035) 2.5em, transparent 0), var(--window-before);
+  box-shadow: inset 0 0 0 1px var(--window-before);
+}
+
+.files {
+  top: 0;
+  left: 18.125em;
+  display: grid;
+  grid-template: 2.5em 2.5em 1fr / 8.4em 1fr;
+}
+
+.files .window-bar,
+.files-tools {
+  grid-column: 1 / -1;
+}
+
+.files .window-bar .folder {
+  width: 1.15em;
+  height: 0.9em;
+}
+
+.files-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0 0.9em;
+  border-bottom: 1px solid var(--window-line);
+}
+
+.files-tools .icon {
+  opacity: 0.66;
+}
+
+.files-tools span {
+  padding: 0.28em 0.8em;
+  border-radius: 0.45em;
+  background: var(--window-field);
+  font-size: 0.82em;
+  box-shadow: inset 0 0 0 1px var(--window-line);
+}
+
+.files-tools .files-path {
+  flex: 1;
+}
+
+.files-tools .files-search {
+  width: 8.5em;
+  color: var(--window-muted);
+}
+
+.files-places {
+  padding: 0.7em 0.5em;
+  background: var(--window-side);
+  font-size: 0.86em;
+}
+
+.files-places span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.15em;
+  margin-bottom: 0.16em;
+  padding: 0 0.6em;
+  border-radius: 0.45em;
+}
+
+.files-places .now {
+  background: var(--window-now);
+  font-weight: 600;
+}
+
+.files-places .icon {
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--deep-cobalt);
+}
+
+.files-places :nth-child(2) .icon {
+  color: var(--deep-sky);
+}
+
+.files-places :nth-child(3) .icon {
+  color: var(--deep-aqua);
+}
+
+.files-places :nth-child(4) .icon {
+  color: var(--deep-mint);
+}
+
+.files-folders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  padding: 2.3em 0.7em 0;
+}
+
+.files-folders span {
+  display: grid;
+  justify-items: center;
+  gap: 0.55em;
+  font-size: 0.86em;
+}
+
+.files-folders .folder {
+  width: 5.4em;
+  height: 4.2em;
+}
+
+.scene .pointer {
+  top: 0.625em;
+  left: 35.625em;
+  width: 1.8em;
+  height: 2.6em;
+}
+
+.scene .touchpad {
+  top: 15em;
+  left: 5em;
+  width: 38.75em;
+  height: 12.75em;
+  border-radius: 2.125em;
+  box-shadow: var(--glass-edge), 0 1.9em 4.4em var(--shadow);
+  -webkit-backdrop-filter: blur(1em) saturate(1.2);
+  backdrop-filter: blur(1em) saturate(1.2);
+}
+
+.scene .touch {
+  top: 12.67em;
+  left: 17.63em;
+  font-size: 1.6875em;
+}
+
+/* The drawings of the features */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--art);
+}
+
+.art-paper {
+  fill: var(--art-paper);
+  stroke: var(--art-edge);
+}
+
+.art-tab {
+  fill: var(--art-paper);
+}
+
+.art-bar {
+  fill: var(--art-bar);
+}
+
+.art-line {
+  fill: var(--art-line);
+}
+
+.art-image {
+  fill: var(--art-image);
+}
+
+.art-accent {
+  fill: var(--art-accent);
+}
+
+.art-on-accent {
+  fill: var(--art-on-accent);
+}
+
+.art-pad {
+  fill: var(--art-pad);
+  stroke: var(--art-pad-edge);
+  stroke-width: 1.5;
+}
+
+.art-trail {
+  fill: none;
+  stroke-opacity: 0.3;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.art-ring,
+.art-way {
+  fill: none;
+  stroke: var(--art-accent);
+  stroke-width: 2.5;
+}
+
+.art-way {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The app has a light and a dark theme, and the picture shows both. 1em is the text of the app. */
+.apps {
+  width: 56.86em;
+  font-size: min(0.875rem, (90vw - 23rem) / 56.86);
+}
+
+.apps-parts {
+  display: grid;
+}
+
+.app {
+  --window: #eaf1f6;
+  --window-card: #fff;
+  --window-ink: #15172a;
+  --window-muted: #4a4d63;
+  --window-line: rgb(20 20 40 / 0.1);
+  --window-accent: #1a5fc4;
+  --window-on-accent: #fff;
+  --window-ok: #0f8a3c;
+  --shadow: rgb(50 52 100 / 0.24);
+  --glow: var(--day);
+  --glass: var(--day-glass);
+  --glass-edge: var(--day-glass-edge);
+  --maximize: 0.32;
+  isolation: isolate;
+  grid-area: 1 / 1;
+  align-self: start;
+  width: 33.14em;
+  line-height: 1.42;
+}
+
+.app-daily {
+  --window: #1d252c;
+  --window-card: #293238;
+  --window-ink: #fff;
+  --window-muted: #cbcbd3;
+  --window-line: rgb(255 255 255 / 0.13);
+  --window-accent: #8fd0ff;
+  --window-on-accent: #131316;
+  --window-ok: #2fbf6b;
+  --shadow: rgb(0 0 0 / 0.36);
+  --glow: var(--night);
+  --glass: var(--night-glass);
+  --glass-edge: var(--night-glass-edge);
+  justify-self: end;
+  margin-top: 14em;
+}
+
+.app .window-bar {
+  padding-left: 1em;
+  background: none;
+}
+
+.app .window-bar img {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.app strong {
+  display: block;
+  font: 650 1.43em/1.25 var(--display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.app p {
+  margin-top: 0.28em;
+  color: var(--window-muted);
+  font-size: 1em;
+}
+
+.app-stage {
+  margin: 0.29em 1.14em 0;
+  padding: 1.29em 1.43em 1.43em;
+  border-radius: 0.86em;
+  background: var(--glow);
+  box-shadow: inset 0 0 0 1px var(--window-line);
+}
+
+.app .touchpad {
+  position: relative;
+  overflow: hidden;
+}
+
+.app-steps {
+  display: flex;
+  gap: 0.64em;
+  margin-bottom: 1.12em;
+  font-size: 0.893em;
+  font-weight: 600;
+}
+
+.app-steps > span {
+  display: flex;
+  align-items: center;
+  gap: 0.56em;
+  height: 2.08em;
+  padding: 0 0.96em 0 0.32em;
+  border-radius: 1.04em;
+  background: rgb(255 255 255 / 0.5);
+  color: var(--window-muted);
+}
+
+.app-steps > .now {
+  background: var(--window-card);
+  color: var(--window-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+}
+
+.app-setup .app-stage {
+  margin-bottom: 1.07em;
+}
+
+.app-setup .touchpad {
+  height: 14.86em;
+  margin-top: 1.14em;
+  border-radius: 1.29em;
+}
+
+.app-setup .touch {
+  top: 51%;
+  left: 54.5%;
+  font-size: 1.57em;
+}
+
+.app-daily .app-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1.29em 1.14em 1.29em 1.43em;
+}
+
+.app-daily .mark {
+  margin-bottom: 0.4em;
+  font-size: 1.29em;
+}
+
+.app-daily .touchpad {
+  flex: none;
+  width: 12.57em;
+  height: 8.29em;
+  border-radius: 1em;
+}
+
+.app-daily .touch {
+  top: 52.5%;
+  left: 68%;
+  font-size: 0.93em;
+}
+
+.app-card {
+  margin: 0.57em 1.14em 0;
+  border-radius: 0.71em;
+  background: var(--window-card);
+  box-shadow: 0 0 0 1px var(--window-line);
+}
+
+.app-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 3.36em;
+  padding: 0.4em 1.14em;
+}
+
+.app-card > div + div {
+  border-top: 1px solid var(--window-line);
+}
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 2.86em;
+  height: 1.43em;
+  border-radius: 1em;
+  background: var(--window-accent);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 0.29em;
+  right: 0.29em;
+  width: 0.86em;
+  height: 0.86em;
+  border-radius: 50%;
+  background: var(--window-on-accent);
+}
+
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.6em;
+  margin: 1.12em 1.28em 1.2em;
+  font-size: 0.893em;
+}
+
+.app-links b {
+  color: var(--window-accent);
+  font-weight: 600;
+}
+
+.app-links > * {
+  white-space: nowrap;
+}
+
+.app-links .icon {
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.4em;
+}
+
+.app-links span {
+  margin-left: auto;
+  color: var(--window-muted);
+}
+
+/* The touchpad settings of Windows */
+.settings-stage {
+  order: -1;
+  display: grid;
+  place-items: center;
+  padding: 3rem;
+  border-radius: 1.625rem;
+  background: var(--glow);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.settings {
+  width: 100%;
+  max-width: 30em;
+  padding-bottom: 1.5em;
+  background: var(--window-bar);
+  font-size: 1.0625rem;
+}
+
+.settings-path {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.5em 1.15em 0.95em;
+  color: var(--window-muted);
+  font: 600 1.3em/1.3 var(--display);
+}
+
+.settings-path b {
+  color: var(--window-ink);
+  font-weight: 650;
+}
+
+.settings-path .icon {
+  width: 0.7em;
+  height: 0.7em;
+}
+
+.settings-group {
+  margin: 0 1.5em;
+  border-radius: 0.6em;
+  background: var(--window);
+  box-shadow: 0 0 0 1px var(--window-line);
+}
+
+.settings-group > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  height: 3.8em;
+  padding: 0 1.1em;
+}
+
+.settings-group + .settings-group {
+  margin-top: 0.6em;
+}
+
+.settings-group > div + div {
+  border-top: 1px solid var(--window-line);
+}
+
+.settings-group b {
+  font-weight: 600;
+}
+
+.settings-group .icon {
+  margin-left: auto;
+}
+
+.settings-group .mark .icon {
+  margin: 0;
+}
+
+.settings-list {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 9em;
+  height: 2.2em;
+  margin-left: auto;
+  padding: 0 0.8em;
+  border-radius: 0.4em;
+  box-shadow: 0 0 0 1px var(--window-line);
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+/* The drag repeats, unless the system asks for less motion. Then the pictures show its end. All parts
+   start at --from, and each trail grows behind its fingertip. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 
-  .cards,
-  .steps {
-    grid-template-columns: 1fr;
+  .drag {
+    --from: translate(-18.125em, 2.125em);
+    animation: drag 5.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
+  .scene .trail path,
+  .app-setup .trail path {
+    animation: trail 5.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
+  .scene .fingertips {
+    --from: translate(-8.7em, 0.7em);
+  }
+
+  .scene .trail {
+    --from: translate(-8.7px, 0.7px);
+  }
+
+  .app .fingertips {
+    --from: translate(-6em, 1.2em);
+  }
+
+  .app .trail {
+    --from: translate(-6px, 1.2px);
+  }
+}
+
+@keyframes drag {
+  0%,
+  10%,
+  100% {
+    transform: var(--from);
+  }
+  46%,
+  86% {
+    transform: none;
+  }
+}
+
+@keyframes trail {
+  0%,
+  10%,
+  100% {
+    opacity: 0;
+    transform: var(--from) scaleX(0);
+  }
+  15% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  46%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* At night, the fingertips glow, and the dark badge gets an edge. */
+@media (prefers-color-scheme: dark) {
+  .badge {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28);
+  }
+
+  .scene .tip,
+  .steps .tip,
+  .missing .tip {
+    box-shadow: 0 0.45em 1em var(--shadow), inset 0 0.07em 0.18em rgb(255 255 255 / 0.8), 0 0 1.7em rgb(46 185 252 / 0.4);
+  }
+}
+
+/* The high contrast themes of Windows remove backgrounds. The pictures keep theirs. */
+@media (forced-colors: active) {
+  .scene,
+  .apps,
+  .settings-stage,
+  .art,
+  .tip {
+    forced-color-adjust: none;
+  }
+}
+
+/* Small windows and tablets: a picture that needs its space goes below its text. */
+@media (max-width: 74rem) {
+  .works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .works-text,
+  .start-text {
+    max-width: 44rem;
+  }
+
+  .card h3 {
+    font-size: 1.4375rem;
+  }
+
+  .apps {
+    font-size: min(1rem, (90vw - 1rem) / 56.86);
+  }
+
+  .start {
+    gap: 3rem;
+  }
+
+  .settings-stage {
+    align-self: center;
+    padding: 3.5rem 1.5rem;
+  }
+
+  .settings {
+    font-size: 0.875rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 56rem) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-stage {
+    order: 0;
+    padding: 3rem;
+  }
+
+  .settings {
+    font-size: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1.6875rem;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+  }
+}
+
+/* Phones */
+@media (max-width: 45rem) {
+  :root {
+    --header: 4.25rem;
   }
 
   .brand {
-    margin-bottom: 2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drag .win,
-  .drag .fingers,
-  .drag .trail-right,
-  .drag .trail-left,
-  .tap .ring,
-  .tap .new-tab,
-  .fix .before,
-  .fix .after {
-    animation: none;
+    gap: 0.625rem;
+    font-size: 1.0625rem;
   }
 
-  .drag .win,
-  .drag .fingers {
-    transform: translateX(110px);
+  .brand img {
+    width: 2rem;
+    height: 2rem;
   }
 
-  .drag .fingers,
-  .tap .new-tab,
-  .fix .after {
-    opacity: 1;
+  .site-nav {
+    display: none;
   }
 
-  .drag .trail-right {
-    opacity: 1;
-    transform: scaleX(0.5);
+  .button {
+    padding: 0 1.125rem;
   }
 
-  .fix .before {
-    opacity: 0;
+  .get .fine {
+    text-align: center;
+  }
+
+  .features,
+  .download {
+    padding: 4.5rem 0;
+  }
+
+  .works,
+  .start {
+    gap: 2.25rem;
+    padding: 0 0 4.5rem;
+  }
+
+  .band {
+    padding: 4rem 0;
+  }
+
+  .cards {
+    margin-top: 2rem;
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .works-text p {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .facts h3 {
+    font-size: 1.6875rem;
+  }
+
+  .site-footer .wrap {
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .site-footer a {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+  }
+
+  .site-footer a + a {
+    margin: 0;
+  }
+
+  /* A link in a text is easy to tap, and the lines keep their distance. */
+  .policy p a {
+    padding-block: 0.7rem;
+  }
+
+  /* A smaller window without its side list, so that the names stay readable */
+  .scene {
+    width: 22em;
+    height: 18.4em;
+    margin-top: 2.25rem;
+    font-size: min(1.25rem, (100vw - 2 * var(--margin)) / 22);
+  }
+
+  .scene .window {
+    width: 16.5em;
+    height: 13.4em;
+  }
+
+  .drag-start {
+    top: 1.6em;
+  }
+
+  .files {
+    left: 5.5em;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .files-places,
+  .files-tools .files-search {
+    display: none;
+  }
+
+  .files .window-buttons {
+    width: 6.2em;
+  }
+
+  .files-folders {
+    padding-top: 0.8em;
+  }
+
+  .files-folders .folder {
+    width: 4.1em;
+    height: 3.2em;
+  }
+
+  .scene .pointer {
+    top: 0.7em;
+    left: 13.5em;
+  }
+
+  .scene .touchpad {
+    top: 10.6em;
+    left: 1em;
+    width: 20em;
+    height: 7.8em;
+    border-radius: 1.6em;
+  }
+
+  .scene .touch {
+    top: 12.2em;
+    left: 11.8em;
+    font-size: 1.2em;
+  }
+
+  .trail {
+    transform: scaleX(0.8);
+    transform-origin: 80%;
+  }
+
+  .scene .drag {
+    --from: translate(-5.5em, 1.6em);
+  }
+
+  .scene .fingertips {
+    --from: translate(-7.5em, 0.7em);
+  }
+
+  .scene .trail {
+    --from: translate(-9.4px, 0.7px);
+  }
+
+  .apps {
+    width: auto;
+    font-size: clamp(0.75rem, 3.4vw, 0.875rem);
+  }
+
+  .apps-parts {
+    display: block;
+  }
+
+  .app {
+    width: min(100% - 1.25rem, 33.14em);
+  }
+
+  .app-daily {
+    margin: -1.5em 0 0 auto;
+  }
+
+  .app-setup .touchpad {
+    height: 11em;
+  }
+
+  .app-setup .touch {
+    left: 62%;
+  }
+
+  .app .fingertips {
+    --from: translate(-4em, 0.8em);
+  }
+
+  .app .trail {
+    --from: translate(-5px, 0.8px);
+  }
+
+  .app-daily .touchpad {
+    width: 8.6em;
+    height: 6.4em;
+  }
+
+  .app-daily .touch {
+    left: 64%;
+    font-size: 0.78em;
+  }
+
+  .app-card > div {
+    gap: 0.6em;
+    padding-inline: 0.9em;
+  }
+
+  .app-links {
+    column-gap: 1em;
+  }
+
+  .settings-stage {
+    padding: 2rem 1rem;
+  }
+
+  .settings {
+    font-size: clamp(0.8125rem, 3.6vw, 0.9375rem);
+  }
+
+  .settings-path {
+    padding-inline: 1em;
+    font-size: 1.1em;
+    white-space: nowrap;
+  }
+
+  .settings-group {
+    margin: 0 1.1em;
+  }
+
+  .settings-list {
+    width: 7.5em;
   }
 }

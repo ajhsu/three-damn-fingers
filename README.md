@@ -4,11 +4,12 @@ The official website of Three Damn Fingers, https://threedamnfingers.com/, and i
 policy. Cloudflare hosts it as static files on Workers, the current form of Cloudflare Pages.
 
 - `public`: the site. Cloudflare serves this folder.
-  - `index.html`: the one page. It has no scripts of its own. CSS animates its pictures, and stops them
-    when Windows asks for less motion.
+  - `index.html`: the one page. Its pictures are HTML and SVG: a file window that three fingertips
+    drag, drawings of the three gestures, two windows of the app, and the touchpad settings of
+    Windows. CSS repeats the drag, and shows only its end when Windows asks for less motion.
   - `privacy.html`: the privacy policy, at https://threedamnfingers.com/privacy.
   - `404.html`: the page for a missing address.
-  - `style.css`: the styles of all pages.
+  - `style.css`: the styles of all pages, for the light and the dark theme of the system.
   - `icon.svg`: the app icon. `badge.svg`: the official Microsoft Store badge, unchanged.
   - `og.png`: the picture for link previews, a screenshot of 1200 x 630 pixels of the first Store
     banner of the Glacier design, with a larger headline.
@@ -16,6 +17,9 @@ policy. Cloudflare hosts it as static files on Workers, the current form of Clou
     counts to `/e`.
   - `_headers`: the security headers, allowing only `/track.js` and Cloudflare's Web Analytics
     beacon.
+- The design is Glacier, from `docs/design/rebrand` in the repository of the app. It uses the fonts
+  of the system, and no photos. The security headers block styles and scripts inside the HTML, so
+  all styles are in `style.css`.
 - `src/worker.js`: handles `POST /e` and writes anonymous event counts to Cloudflare Workers
   Analytics Engine (`site_events`). Static files continue to be served directly by Cloudflare
   Static Assets.

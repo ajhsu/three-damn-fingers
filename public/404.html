@@ -7,14 +7,20 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#92ddf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#174b66" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap"><a href="/"><img src="/icon.svg" alt="" width="28" height="28"> Three Damn Fingers</a></div>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="38" height="38">Three Damn Fingers</a>
   </header>
-  <main class="doc">
-    <h1>This goddamn page does not exist.</h1>
-    <p><a href="/">Go to the home page</a>.</p>
+
+  <main class="missing glow">
+    <div class="fingertips" aria-hidden="true"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
+    <h1>This page does not exist.</h1>
+    <p>Check the address, or start again on the home page.</p>
+    <a class="button" href="/">Go to the home page</a>
   </main>
 </body>
 </html>
