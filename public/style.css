@@ -324,6 +324,21 @@ a {
   text-align: left;
 }
 
+/* A phone cannot install the app, so it gets another line. */
+.on-phone {
+  display: none;
+}
+
+@media (max-width: 640px) and (pointer: coarse) {
+  .on-pc {
+    display: none;
+  }
+
+  .on-phone {
+    display: inline;
+  }
+}
+
 /* What it does */
 .features {
   padding: 6.75rem 0 6rem;
