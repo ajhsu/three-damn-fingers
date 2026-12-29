@@ -45,7 +45,7 @@
   <main id="main">
     <section class="hero glow">
       <div class="wrap">
-        <h1>Drag with three fingers.</h1>
+        <h1>Drag with three <span class="f">f</span>ingers.</h1>
         <p class="lead">Put three fingers on your touchpad, move them, and lift. Windows, files, and text move with you. There is no button to hold.</p>
         <div class="get">
           <a class="badge" href="https://apps.microsoft.com/detail/9N1VWGRVC8G6?referrer=appbadge&amp;mode=full&amp;cid=tdf-site-hero" data-track-target="ms-store" data-track-placement="hero"><img src="badge.svg" alt="Download from the Microsoft Store" width="161" height="44"></a>
@@ -82,9 +82,9 @@
             <div class="touchpad"></div>
             <div class="touch">
               <svg class="trail" viewBox="-12 -3 15 6">
+                <mask id="scene-cut" maskUnits="userSpaceOnUse" x="-12" y="-3" width="15" height="6"><rect x="-12" y="-3" width="15" height="6" fill="#fff"/><path stroke="#000" d="M-10.7 1.45Q-6.4 1.45 -2.2 .73"/></mask>
                 <path stroke="url(#trail-cobalt)" d="M-10.7 1.45Q-6.4 1.45 -2.2 .73"/>
-                <path stroke="url(#trail-sky)" d="M-8.7 -.15Q-4.4 -.15 -.2 -.87"/>
-                <path stroke="url(#trail-mint)" d="M-6.7 1.45Q-2.4 1.45 1.8 .73"/>
+                <g mask="url(#scene-cut)"><path stroke="url(#trail-sky)" d="M-8.7 -.15Q-4.4 -.15 -.2 -.87"/><path stroke="url(#trail-mint)" d="M-6.7 1.45Q-2.4 1.45 1.8 .73"/></g>
               </svg>
               <div class="fingertips drag"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
             </div>
@@ -94,7 +94,7 @@
     </section>
 
     <section id="features" class="features wrap" data-track-section="features">
-      <h2>Three fingers do the work.</h2>
+      <h2>Three <span class="f">f</span>ingers do the work.</h2>
       <div class="cards">
         <article class="card">
           <svg class="art" viewBox="0 0 400 260" role="img" aria-label="Three fingers move a window to the right.">
@@ -103,7 +103,7 @@
               <use href="#small-window" x="196" y="20"/>
               <use href="#pointer" x="267" y="25" width="17" height="25"/>
               <rect class="art-pad" x="40" y="146" width="320" height="92" rx="18"/>
-              <path class="art-trail" stroke="#2eb9fc" d="M120 194q70-22 142-4"/>
+              <use href="#trails" transform="translate(268 190) scale(11)"/>
               <use href="#dots" transform="translate(118 196) scale(9)" opacity=".32"/>
               <use href="#dots" transform="translate(268 190) scale(11)"/>
             </g>
@@ -146,10 +146,9 @@
           <svg class="art" viewBox="0 0 400 260" role="img" aria-label="Three fingers lift at the right side of the touchpad and come back at the left side.">
             <g aria-hidden="true">
               <rect class="art-pad" x="40" y="40" width="320" height="186" rx="24"/>
-              <path class="art-trail" stroke="#6a9cf9" d="M96 180q92-34 206-22"/>
-              <use href="#dots" transform="translate(306 160) scale(10)" opacity=".42"/>
+              <g transform="translate(306 160) scale(10)" opacity=".46"><use href="#trails"/><use href="#dots"/></g>
               <path class="art-way" stroke-dasharray="2 9" d="M296 126C262 58 152 52 112 100"/>
-              <path class="art-way" d="M124 88l-14 14 19 4"/>
+              <path class="art-way" d="M113 82.3L111 101.2l18.2-5.3"/>
               <use href="#dots" transform="translate(104 146) scale(12)"/>
             </g>
           </svg>
@@ -165,7 +164,7 @@
       <div class="works-text">
         <h2>You see that it works.</h2>
         <p>The window shows your fingers as they move, so you know at once that everything is ready.</p>
-        <p>When Windows gets in the way, it shows you the two settings to change.</p>
+        <p>When Windows gets in the way, the app shows you the two settings to change.</p>
       </div>
       <div class="apps" role="img" aria-label="Two windows of the app. The first one asks you to put three fingers on your touchpad, and shows them. The second one says: It works. Touchpad found. Windows gestures are off.">
         <div class="apps-parts" aria-hidden="true">
@@ -181,9 +180,9 @@
               <div class="touchpad">
                 <div class="touch">
                   <svg class="trail" viewBox="-12 -3 15 6">
+                    <mask id="setup-cut" maskUnits="userSpaceOnUse" x="-12" y="-3" width="15" height="6"><rect x="-12" y="-3" width="15" height="6" fill="#fff"/><path stroke="#000" d="M-8.2 2Q-5.2 1.65 -2.25 .75"/></mask>
                     <path stroke="url(#trail-cobalt)" d="M-8.2 2Q-5.2 1.65 -2.25 .75"/>
-                    <path stroke="url(#trail-sky)" d="M-6.2 .4Q-3.2 .05 -.25 -.85"/>
-                    <path stroke="url(#trail-mint)" d="M-4.2 2Q-1.2 1.65 1.75 .75"/>
+                    <g mask="url(#setup-cut)"><path stroke="url(#trail-sky)" d="M-6.2 .4Q-3.2 .05 -.25 -.85"/><path stroke="url(#trail-mint)" d="M-4.2 2Q-1.2 1.65 1.75 .75"/></g>
                   </svg>
                   <div class="fingertips drag"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
                 </div>
@@ -202,9 +201,9 @@
               <div class="touchpad">
                 <div class="touch">
                   <svg class="trail" viewBox="-12 -3 15 6">
+                    <mask id="daily-cut" maskUnits="userSpaceOnUse" x="-12" y="-3" width="15" height="6"><rect x="-12" y="-3" width="15" height="6" fill="#fff"/><path stroke="#000" d="M-8.2 2Q-5.2 1.65 -2.25 .75"/></mask>
                     <path stroke="url(#trail-cobalt)" d="M-8.2 2Q-5.2 1.65 -2.25 .75"/>
-                    <path stroke="url(#trail-sky)" d="M-6.2 .4Q-3.2 .05 -.25 -.85"/>
-                    <path stroke="url(#trail-mint)" d="M-4.2 2Q-1.2 1.65 1.75 .75"/>
+                    <g mask="url(#daily-cut)"><path stroke="url(#trail-sky)" d="M-6.2 .4Q-3.2 .05 -.25 -.85"/><path stroke="url(#trail-mint)" d="M-4.2 2Q-1.2 1.65 1.75 .75"/></g>
                   </svg>
                   <div class="fingertips drag"><span class="tip cobalt"></span><span class="tip sky"></span><span class="tip mint"></span></div>
                 </div>
@@ -270,7 +269,7 @@
         <ul class="facts" role="list">
           <li><h3>Free</h3><p>No purchases and no account.</p></li>
           <li><h3>Under 1 MB</h3><p>One small app. Nothing else to install.</p></li>
-          <li><h3>Offline</h3><p>It never connects to the internet.</p></li>
+          <li><h3>O<span class="f">ff</span>line</h3><p>It never connects to the internet.</p></li>
           <li><h3>Windows 10 and 11</h3><p>On Intel, AMD, and ARM PCs with a Precision Touchpad.</p></li>
         </ul>
         <p class="more"><a href="/privacy" data-track-target="privacy" data-track-placement="privacy-band">Read the privacy policy</a></p>
@@ -304,6 +303,11 @@
         <circle cx="-2" cy=".8" r="1" fill="#6a9cf9"/>
         <circle cx="0" cy="-.8" r="1" fill="#2eb9fc"/>
         <circle cx="2" cy=".8" r="1" fill="#1bdfbd"/>
+      </g>
+      <g id="trails" class="art-trails">
+        <mask id="card-cut" maskUnits="userSpaceOnUse" x="-12" y="-3" width="15" height="6"><rect x="-12" y="-3" width="15" height="6" fill="#fff"/><path stroke="#000" d="M-10.7 1.45Q-6.4 1.45 -2.2 .73"/></mask>
+        <path stroke="url(#trail-cobalt)" d="M-10.7 1.45Q-6.4 1.45 -2.2 .73"/>
+        <g mask="url(#card-cut)"><path stroke="url(#trail-sky)" d="M-8.7 -.15Q-4.4 -.15 -.2 -.87"/><path stroke="url(#trail-mint)" d="M-6.7 1.45Q-2.4 1.45 1.8 .73"/></g>
       </g>
       <g id="small-window">
         <rect class="art-paper" width="150" height="98" rx="9"/>

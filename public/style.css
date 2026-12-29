@@ -148,6 +148,11 @@ h3 {
   text-wrap: balance;
 }
 
+/* The tight headings push the hook of an f into the next letter, so there it keeps its distance. */
+.f {
+  letter-spacing: 0.015em;
+}
+
 h2 {
   font-size: clamp(2.125rem, 1.6rem + 2.4vw, 3.375rem);
 }
@@ -691,7 +696,8 @@ code {
 }
 
 /* Three fingertips on a touchpad, and a trail behind each one. The radius of a fingertip is 1em, and
-   1px in the drawing of the trails. */
+   1px in the drawing of the trails. A mask cuts the sky and the mint trail where the cobalt one covers
+   them, so that the colors do not mix. */
 .touchpad {
   background: var(--glass);
   box-shadow: var(--glass-edge), 0 0.6em 1.6em var(--shadow);
@@ -1006,10 +1012,9 @@ code {
   stroke-width: 1.5;
 }
 
-.art-trail {
+.art-trails {
   fill: none;
-  stroke-opacity: 0.3;
-  stroke-width: 16;
+  stroke-width: 1.5;
   stroke-linecap: round;
 }
 
