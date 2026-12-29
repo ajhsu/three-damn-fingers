@@ -135,6 +135,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font: 1.125rem/1.5 var(--display);
+  text-wrap: pretty;
 }
 
 h1,
@@ -159,7 +160,6 @@ h3 {
 
 p {
   margin: 0;
-  text-wrap: pretty;
 }
 
 ul,
