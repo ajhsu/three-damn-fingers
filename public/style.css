@@ -431,6 +431,11 @@ a {
   font-weight: 650;
 }
 
+/* A path breaks only between two menu names. */
+.menu span {
+  white-space: nowrap;
+}
+
 .note {
   margin-top: 2.25rem;
   padding: 1.125rem 1.375rem;
