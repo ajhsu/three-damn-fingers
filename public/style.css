@@ -469,7 +469,7 @@ a {
 }
 
 .facts h3 {
-  font-size: 2.125rem;
+  font-size: clamp(1.6875rem, 2.36vw, 2.125rem);
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
@@ -1496,6 +1496,10 @@ code {
 
   .facts {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .facts h3 {
+    font-size: 2rem;
   }
 }
 
