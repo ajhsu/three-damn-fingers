@@ -12,8 +12,9 @@ policy. Cloudflare hosts it as static files on Workers, the current form of Clou
   - `404.html`: the page for a missing address.
   - `style.css`: the styles of all pages, for the light and the dark theme of the system.
   - `icon.svg`: the app icon. `badge.svg`: the official Microsoft Store badge, unchanged.
-  - `og.png`: the picture for link previews, a screenshot of 1200 x 630 pixels of the first Store
-    banner of the Glacier design, with a larger headline.
+  - `og.png`: the picture for link previews, a screenshot of 1200 x 630 pixels that shows the parts
+    of the first Store banner of the Glacier design with a larger headline and the trails of this
+    site.
   - `track.js`: cookieless first-party script that posts anonymous page, click, scroll, and section
     counts to `/e`.
   - `_headers`: the security headers, allowing only `/track.js` and Cloudflare's Web Analytics
